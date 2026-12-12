@@ -1,9 +1,15 @@
 import type { Config } from "@netlify/functions";
-import { getDatabase } from "@netlify/database";
+import { getDatabase, type DatabaseConnection } from "@netlify/database";
 import { isAdminRequest } from "./lib/auth.ts";
 import { normalizePhone, sanitizeText } from "./lib/sanitize.ts";
 
-const db = getDatabase();
+let cachedDb: DatabaseConnection | null = null;
+function getDb(): DatabaseConnection {
+  if (!cachedDb) {
+    cachedDb = getDatabase();
+  }
+  return cachedDb;
+}
 
 const ALLOWED_CATEGORIES = new Set([
   "தானியங்கள்",
@@ -123,10 +129,12 @@ export default async (req: Request) => {
         ? Math.min(Math.floor(limitParam), 100)
         : 50;
 
+      const db = getDb();
       const rows = await db.sql`
         SELECT
           id,
           member_name,
+          member_phone,
           member_location,
           COALESCE(NULLIF(village, ''), NULLIF(TRIM(SPLIT_PART(member_location, ',', 1)), '')) AS village,
           COALESCE(
@@ -149,10 +157,6 @@ export default async (req: Request) => {
             WHEN share_phone_consent = TRUE THEN member_phone
             ELSE NULL
           END AS public_phone,
-          CASE
-            WHEN ${isAdmin} = TRUE THEN member_phone
-            ELSE NULL
-          END AS admin_phone,
           created_at
         FROM barter_listings
         WHERE status IN ('active', 'approved')
@@ -160,34 +164,42 @@ export default async (req: Request) => {
         LIMIT ${limit}
       `;
 
-      const filtered = rows.filter((row: Record<string, unknown>) => {
-        if (categoryFilter && categoryFilter !== "all" && row.category !== categoryFilter) {
-          return false;
-        }
-        if (
-          districtFilter &&
-          districtFilter !== "all" &&
-          String(row.district ?? "").toLowerCase() !== districtFilter.toLowerCase()
-        ) {
-          return false;
-        }
-        if (q) {
-          const haystack = [
-            row.product_name,
-            row.product_description,
-            row.category,
-            row.village,
-            row.district,
-            row.member_location,
-            row.exchange_item,
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-          return haystack.includes(q);
-        }
-        return true;
-      });
+      const filtered = rows
+        .filter((row: Record<string, unknown>) => {
+          if (categoryFilter && categoryFilter !== "all" && row.category !== categoryFilter) {
+            return false;
+          }
+          if (
+            districtFilter &&
+            districtFilter !== "all" &&
+            String(row.district ?? "").toLowerCase() !== districtFilter.toLowerCase()
+          ) {
+            return false;
+          }
+          if (q) {
+            const haystack = [
+              row.product_name,
+              row.product_description,
+              row.category,
+              row.village,
+              row.district,
+              row.member_location,
+              row.exchange_item,
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            return haystack.includes(q);
+          }
+          return true;
+        })
+        .map((row: Record<string, unknown>) => {
+          const { member_phone, ...publicFields } = row;
+          return {
+            ...publicFields,
+            admin_phone: isAdmin ? member_phone : null,
+          };
+        });
 
       return Response.json(
         { listings: filtered },
@@ -214,6 +226,7 @@ export default async (req: Request) => {
 
     const d = parsed.data;
     try {
+      const db = getDb();
       const [created] = await db.sql`
         INSERT INTO barter_listings (
           member_name,
@@ -307,6 +320,7 @@ export default async (req: Request) => {
 
     const d = parsed.data;
     try {
+      const db = getDb();
       const [updated] = await db.sql`
         UPDATE barter_listings
         SET
@@ -388,6 +402,7 @@ export default async (req: Request) => {
     }
 
     try {
+      const db = getDb();
       const [deleted] = await db.sql`
         DELETE FROM barter_listings
         WHERE id = ${id}

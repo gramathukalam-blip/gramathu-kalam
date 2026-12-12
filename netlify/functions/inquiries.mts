@@ -1,8 +1,14 @@
 import type { Config } from "@netlify/functions";
-import { getDatabase } from "@netlify/database";
+import { getDatabase, type DatabaseConnection } from "@netlify/database";
 import { normalizePhone, sanitizeText } from "./lib/sanitize.ts";
 
-const db = getDatabase();
+let cachedDb: DatabaseConnection | null = null;
+function getDb(): DatabaseConnection {
+  if (!cachedDb) {
+    cachedDb = getDatabase();
+  }
+  return cachedDb;
+}
 
 const ALLOWED_SERVICES = new Set(["esevai", "barter", "pattasu", "general"]);
 
@@ -40,6 +46,7 @@ export default async (req: Request) => {
   }
 
   try {
+    const db = getDb();
     const [created] = await db.sql`
       INSERT INTO inquiries (name, phone, service_type, message)
       VALUES (${name}, ${phone}, ${serviceType}, ${message})

@@ -1,11 +1,15 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
+type NetlifyGlobal = {
+  env?: {
+    get?: (name: string) => string | undefined;
+  };
+};
+
 /** Read configured ADMIN_PASSWORD from Netlify/Node env with fallback. */
 export function getExpectedAdminPassword(): string {
-  const fromNetlify =
-    typeof Netlify !== "undefined" && Netlify?.env?.get
-      ? Netlify.env.get("ADMIN_PASSWORD")
-      : undefined;
+  const netlifyGlobal = (globalThis as { Netlify?: NetlifyGlobal }).Netlify;
+  const fromNetlify = netlifyGlobal?.env?.get?.("ADMIN_PASSWORD");
   return (fromNetlify || process.env.ADMIN_PASSWORD || "Gramathu@2026").trim();
 }
 

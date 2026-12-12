@@ -3,6 +3,18 @@ $port = 8765
 $url = "http://localhost:$port/"
 $dbPath = Join-Path $root ".netlify-local-db.json"
 
+function Get-AdminPassword {
+  if ($env:ADMIN_PASSWORD -and $env:ADMIN_PASSWORD.Trim()) {
+    return $env:ADMIN_PASSWORD.Trim()
+  }
+  return "Gramathu@2026"
+}
+
+function Test-AdminHeader($ctx) {
+  $provided = $ctx.Request.Headers["x-admin-password"]
+  return ($null -ne $provided -and $provided.Trim() -ceq (Get-AdminPassword))
+}
+
 function Load-LocalDb {
   if (Test-Path $dbPath) {
     try {
@@ -31,6 +43,39 @@ function Send-Json($ctx, $status, $obj) {
   $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
 }
 
+function Read-JsonBody($ctx) {
+  $reader = New-Object System.IO.StreamReader($ctx.Request.InputStream, [System.Text.Encoding]::UTF8)
+  $bodyText = $reader.ReadToEnd()
+  $reader.Dispose()
+  if ([string]::IsNullOrWhiteSpace($bodyText)) { return $null }
+  return ($bodyText | ConvertFrom-Json)
+}
+
+function Format-ListingResponse($item, $isAdmin) {
+  $consent = ($item.share_phone_consent -eq $true)
+  return [ordered]@{
+    id = $item.id
+    member_name = $item.member_name
+    member_location = $item.member_location
+    village = $item.village
+    district = $item.district
+    product_name = $item.product_name
+    product_description = $item.product_description
+    category = $item.category
+    quality = $item.quality
+    quantity = $item.quantity
+    unit = $item.unit
+    rate = $item.rate
+    exchange_item = $item.exchange_item
+    trade_mode = $item.trade_mode
+    status = $item.status
+    share_phone_consent = [bool]$consent
+    public_phone = if ($consent) { $item.member_phone } else { $null }
+    admin_phone = if ($isAdmin) { $item.member_phone } else { $null }
+    created_at = $item.created_at
+  }
+}
+
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($url)
 $listener.Start()
@@ -54,42 +99,37 @@ try {
     $ctx = $listener.GetContext()
     $reqPath = $ctx.Request.Url.AbsolutePath
 
+    if ($reqPath -eq "/api/admin-verify") {
+      if ($ctx.Request.HttpMethod -ne "POST") {
+        $ctx.Response.StatusCode = 405
+      } else {
+        $body = $null
+        try { $body = Read-JsonBody $ctx } catch {}
+        $pw = if ($body -and $body.password) { "$($body.password)".Trim() } else { "$($ctx.Request.Headers['x-admin-password'])".Trim() }
+        if ($pw -and ($pw -ceq (Get-AdminPassword))) {
+          Send-Json $ctx 200 @{ ok = $true }
+        } else {
+          Send-Json $ctx 401 @{ ok = $false; error = "Invalid admin password." }
+        }
+      }
+      $ctx.Response.Close()
+      continue
+    }
+
     if ($reqPath -eq "/api/barter-listings") {
       $db = Load-LocalDb
+      $isAdmin = Test-AdminHeader $ctx
+
       if ($ctx.Request.HttpMethod -eq "GET") {
         $public = @(
           $db.listings |
             Where-Object { $_.status -in @("active", "approved") } |
-            ForEach-Object {
-              [ordered]@{
-                id = $_.id
-                member_name = $_.member_name
-                member_location = $_.member_location
-                village = $_.village
-                district = $_.district
-                product_name = $_.product_name
-                product_description = $_.product_description
-                category = $_.category
-                quality = $_.quality
-                quantity = $_.quantity
-                unit = $_.unit
-                rate = $_.rate
-                exchange_item = $_.exchange_item
-                trade_mode = $_.trade_mode
-                status = $_.status
-                share_phone_consent = [bool]$_.share_phone_consent
-                public_phone = if ($_.share_phone_consent -eq $true) { $_.member_phone } else { $null }
-                created_at = $_.created_at
-              }
-            }
+            ForEach-Object { Format-ListingResponse $_ $isAdmin }
         )
         Send-Json $ctx 200 @{ listings = $public }
       } elseif ($ctx.Request.HttpMethod -eq "POST") {
-        $reader = New-Object System.IO.StreamReader($ctx.Request.InputStream, [System.Text.Encoding]::UTF8)
-        $bodyText = $reader.ReadToEnd()
-        $reader.Dispose()
         try {
-          $body = $bodyText | ConvertFrom-Json
+          $body = Read-JsonBody $ctx
           $name = ("$($body.memberName)").Trim()
           $phone = ("$($body.memberPhone)").Trim()
           $village = ("$($body.village)").Trim()
@@ -123,15 +163,95 @@ try {
             }
             $db.listings = @($item) + @($db.listings)
             Save-LocalDb $db
-            $publicCopy = [ordered]@{}
-            foreach ($k in $item.Keys) {
-              if ($k -ne "member_phone") { $publicCopy[$k] = $item[$k] }
-            }
-            $publicCopy["public_phone"] = if ($consent) { $phone } else { $null }
-            Send-Json $ctx 201 @{ listing = $publicCopy }
+            Send-Json $ctx 201 @{ listing = (Format-ListingResponse $item $isAdmin) }
           }
         } catch {
           Send-Json $ctx 400 @{ error = "Invalid JSON payload" }
+        }
+      } elseif ($ctx.Request.HttpMethod -in @("PUT", "PATCH")) {
+        if (-not $isAdmin) {
+          Send-Json $ctx 401 @{ error = "Unauthorized: Admin login required." }
+        } else {
+          try {
+            $body = Read-JsonBody $ctx
+            $id = [int]$body.id
+            $name = ("$($body.memberName)").Trim()
+            $phone = ("$($body.memberPhone)").Trim()
+            $village = ("$($body.village)").Trim()
+            $district = ("$($body.district)").Trim()
+            $product = ("$($body.productName)").Trim()
+            $qty = [double]$body.quantity
+            if ($id -le 0 -or -not $name -or ($phone -replace '\D','').Length -lt 8 -or -not $village -or -not $district -or -not $product -or $qty -le 0) {
+              Send-Json $ctx 400 @{ error = "Invalid listing update payload." }
+            } else {
+              $updatedItem = $null
+              $newList = @()
+              foreach ($existing in $db.listings) {
+                if ([int]$existing.id -eq $id) {
+                  $consent = ($body.sharePhoneConsent -eq $true)
+                  $updatedItem = [ordered]@{
+                    id = $id
+                    member_name = $name
+                    member_phone = $phone
+                    member_location = "$village, $district"
+                    village = $village
+                    district = $district
+                    product_name = $product
+                    product_description = if ("$($body.productDescription)".Trim()) { "$($body.productDescription)".Trim() } else { $null }
+                    category = if ("$($body.category)".Trim()) { "$($body.category)".Trim() } else { "தானியங்கள்" }
+                    quality = if ("$($body.quality)".Trim()) { "$($body.quality)".Trim() } else { "முதல் தரம்" }
+                    quantity = $qty
+                    unit = if ("$($body.unit)".Trim()) { "$($body.unit)".Trim() } else { "கிலோ" }
+                    rate = if ($null -ne $body.rate -and "$($body.rate)" -ne "") { [double]$body.rate } else { $null }
+                    exchange_item = if ("$($body.exchangeItem)".Trim()) { "$($body.exchangeItem)".Trim() } else { $null }
+                    trade_mode = if ("$($body.tradeMode)".Trim()) { "$($body.tradeMode)".Trim() } else { "பண்டமாற்று" }
+                    status = if ("$($body.status)".Trim()) { "$($body.status)".Trim() } else { "active" }
+                    share_phone_consent = $consent
+                    created_at = $existing.created_at
+                  }
+                  $newList += $updatedItem
+                } else {
+                  $newList += $existing
+                }
+              }
+              if ($null -eq $updatedItem) {
+                Send-Json $ctx 404 @{ error = "Listing not found." }
+              } else {
+                $db.listings = $newList
+                Save-LocalDb $db
+                Send-Json $ctx 200 @{ listing = (Format-ListingResponse $updatedItem $true) }
+              }
+            }
+          } catch {
+            Send-Json $ctx 400 @{ error = "Invalid JSON payload." }
+          }
+        }
+      } elseif ($ctx.Request.HttpMethod -eq "DELETE") {
+        if (-not $isAdmin) {
+          Send-Json $ctx 401 @{ error = "Unauthorized: Admin login required." }
+        } else {
+          $idStr = $ctx.Request.QueryString["id"]
+          if (-not $idStr) {
+            try {
+              $body = Read-JsonBody $ctx
+              $idStr = "$($body.id)"
+            } catch {}
+          }
+          $id = 0
+          [void][int]::TryParse("$idStr", [ref]$id)
+          if ($id -le 0) {
+            Send-Json $ctx 400 @{ error = "Valid listing ID is required." }
+          } else {
+            $beforeCount = $db.listings.Count
+            $remaining = @($db.listings | Where-Object { [int]$_.id -ne $id })
+            if ($remaining.Count -eq $beforeCount) {
+              Send-Json $ctx 404 @{ error = "Listing not found." }
+            } else {
+              $db.listings = $remaining
+              Save-LocalDb $db
+              Send-Json $ctx 200 @{ deletedId = $id }
+            }
+          }
         }
       } else {
         $ctx.Response.StatusCode = 405
@@ -142,11 +262,8 @@ try {
 
     if ($reqPath -eq "/api/inquiries") {
       if ($ctx.Request.HttpMethod -eq "POST") {
-        $reader = New-Object System.IO.StreamReader($ctx.Request.InputStream, [System.Text.Encoding]::UTF8)
-        $bodyText = $reader.ReadToEnd()
-        $reader.Dispose()
         try {
-          $body = $bodyText | ConvertFrom-Json
+          $body = Read-JsonBody $ctx
           $db = Load-LocalDb
           $nextId = if ($db.inquiries.Count -gt 0) { ($db.inquiries | Measure-Object -Property id -Maximum).Maximum + 1 } else { 1 }
           $inq = [ordered]@{

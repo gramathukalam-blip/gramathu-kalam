@@ -162,6 +162,30 @@
       mktContactShop: "களம் வழியாகக் கேட்க",
       mktDirectCall: "அழைக்க",
       mktCountPrefix: "மொத்தப் பொருட்கள்:",
+      adminActiveBadge: "நிர்வாகி பயன்முறை (Admin Mode Active)",
+      adminLogoutBtn: "வெளியேறு (Logout)",
+      adminLoginFooter: "Admin Login (நிர்வாகி உள்நுழைவு)",
+      adminLogoutFooter: "Admin Mode Active (Logout)",
+      adminEyebrow: "கிராமத்து களம் • நிர்வாகம்",
+      adminLoginTitle: "நிர்வாகி உள்நுழைவு (Admin Login)",
+      adminLoginDesc: "பொருட்களைத் திருத்த அல்லது நீக்க நிர்வாகி கடவுச்சொல்லை உள்ளிடவும்.",
+      adminPasswordLabel: "கடவுச்சொல் (Admin Password)",
+      adminPasswordPh: "நிர்வாகி கடவுச்சொல்...",
+      adminLoginSubmit: "உள்நுழைக (Login)",
+      btnCancel: "ரத்து செய்",
+      adminWrongPw: "தவறான நிர்வாகி கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.",
+      adminErrEmpty: "தயவுசெய்து நிர்வாகி கடவுச்சொல்லை உள்ளிடவும்.",
+      adminNetworkErr: "சரிபார்ப்பதில் பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.",
+      editEyebrow: "நிர்வாகி திருத்தம் • Admin Edit",
+      editModalTitle: "பொருள் விவரத்தைத் திருத்து (Edit Listing)",
+      editSaveBtn: "மாற்றங்களைச் சேமி (Save Changes)",
+      editErrRequired: "தயவுசெய்து * குறியிட்ட அனைத்து கட்டாய விவரங்களையும் பூர்த்தி செய்யவும்.",
+      deleteEyebrow: "நிர்வாகி உறுதிப்படுத்தல்",
+      deleteModalTitle: "பொருளை நீக்கவா? (Delete Listing)",
+      deleteConfirmPrompt: "இந்தப் பொருளை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?",
+      deleteConfirmBtn: "ஆம், நீக்கு (Delete)",
+      cardEditBtn: "திருத்து (Edit)",
+      cardDeleteBtn: "நீக்கு (Delete)",
       heritageEyebrow: "மண்ணும் மனமும்",
       heritageTitle: "ஐந்திணைப் பாரம்பரியத்தின் அடையாளம்",
       heritageDesc:
@@ -392,6 +416,30 @@
       mktContactShop: "Inquire via Gramathu Kalam",
       mktDirectCall: "Call",
       mktCountPrefix: "Showing listings:",
+      adminActiveBadge: "Admin Mode Active",
+      adminLogoutBtn: "Logout",
+      adminLoginFooter: "Admin Login (நிர்வாகி உள்நுழைவு)",
+      adminLogoutFooter: "Admin Mode Active (Logout)",
+      adminEyebrow: "Gramathu Kalam • Admin",
+      adminLoginTitle: "Admin Login (நிர்வாகி உள்நுழைவு)",
+      adminLoginDesc: "Enter the admin password to edit or delete marketplace listings.",
+      adminPasswordLabel: "Admin Password",
+      adminPasswordPh: "Enter admin password...",
+      adminLoginSubmit: "Login",
+      btnCancel: "Cancel",
+      adminWrongPw: "Invalid admin password. Please try again.",
+      adminErrEmpty: "Please enter the admin password.",
+      adminNetworkErr: "Could not verify admin password. Please try again.",
+      editEyebrow: "Admin Edit • நிர்வாகி திருத்தம்",
+      editModalTitle: "Edit Listing (பொருள் திருத்தம்)",
+      editSaveBtn: "Save Changes",
+      editErrRequired: "Please fill in all required (*) member and product fields.",
+      deleteEyebrow: "Admin Confirmation",
+      deleteModalTitle: "Delete Listing?",
+      deleteConfirmPrompt: "Are you sure you want to permanently delete this listing? (இந்தப் பொருளை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?)",
+      deleteConfirmBtn: "Yes, Delete",
+      cardEditBtn: "Edit (திருத்து)",
+      cardDeleteBtn: "Delete (நீக்கு)",
       heritageEyebrow: "Land & Culture",
       heritageTitle: "Rooted in the Five Tamil Thinai",
       heritageDesc:
@@ -616,9 +664,42 @@
   const marketplaceResetBtn = document.getElementById("marketplace-reset-btn");
   const marketplaceRefreshBtn = document.getElementById("marketplace-refresh-btn");
   const marketplaceRetryBtn = document.getElementById("marketplace-retry-btn");
+  const adminModeBar = document.getElementById("admin-mode-bar");
+  const adminLogoutBarBtn = document.getElementById("admin-logout-bar-btn");
+  const footerAdminBtn = document.getElementById("footer-admin-btn");
+  const adminLoginDialog = document.getElementById("admin-login-dialog");
+  const adminLoginForm = document.getElementById("admin-login-form");
+  const adminPasswordInput = document.getElementById("admin-password-input");
+  const adminLoginStatus = document.getElementById("admin-login-status");
+  const editListingDialog = document.getElementById("edit-listing-dialog");
+  const editListingForm = document.getElementById("edit-listing-form");
+  const editListingStatus = document.getElementById("edit-listing-status");
+  const deleteConfirmDialog = document.getElementById("delete-confirm-dialog");
+  const deleteTargetName = document.getElementById("delete-target-name");
+  const deleteListingStatus = document.getElementById("delete-listing-status");
+  const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
 
+  const ADMIN_STORAGE_KEY = "gk_admin_password";
+  let adminPassword = "";
+  let pendingDeleteId = null;
   let allListings = [];
   let marketplaceState = "loading";
+
+  function isAdminLoggedIn() {
+    return Boolean(adminPassword);
+  }
+
+  function syncAdminUI() {
+    const active = isAdminLoggedIn();
+    if (adminModeBar) {
+      adminModeBar.hidden = !active;
+    }
+    if (footerAdminBtn) {
+      footerAdminBtn.textContent = active
+        ? i18n[currentLang].adminLogoutFooter
+        : i18n[currentLang].adminLoginFooter;
+    }
+  }
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -645,6 +726,7 @@
     });
 
     renderThinai(currentThinai);
+    syncAdminUI();
     if (marketplaceState !== "loading" && marketplaceState !== "error") {
       applyMarketplaceFilters();
     }
@@ -777,13 +859,15 @@
   });
 
   // Light-dismiss backdrop clicks for native <dialog>
-  [serviceDialog, schemeDialog, galleryDialog].forEach((dialog) => {
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-      }
+  [serviceDialog, schemeDialog, galleryDialog, adminLoginDialog, editListingDialog, deleteConfirmDialog]
+    .filter(Boolean)
+    .forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
     });
-  });
 
   // Copy phone number
   if (copyPhoneBtn) {
@@ -999,6 +1083,29 @@
 
       foot.append(memberSpan, contactLink);
       card.appendChild(foot);
+
+      if (isAdminLoggedIn()) {
+        const adminActions = document.createElement("div");
+        adminActions.className = "market-admin-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-outline-emerald market-admin-btn";
+        editBtn.dataset.adminAction = "edit";
+        editBtn.textContent = dict.cardEditBtn;
+        editBtn.addEventListener("click", () => openEditListingModal(item));
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn btn-danger market-admin-btn";
+        deleteBtn.dataset.adminAction = "delete";
+        deleteBtn.textContent = dict.cardDeleteBtn;
+        deleteBtn.addEventListener("click", () => openDeleteConfirmModal(item));
+
+        adminActions.append(editBtn, deleteBtn);
+        card.appendChild(adminActions);
+      }
+
       marketplaceGrid.appendChild(card);
     });
 
@@ -1049,9 +1156,11 @@
     if (marketplaceCount) marketplaceCount.textContent = "";
 
     try {
-      const res = await fetch("/api/barter-listings", {
-        headers: { Accept: "application/json" }
-      });
+      const headers = { Accept: "application/json" };
+      if (adminPassword) {
+        headers["x-admin-password"] = adminPassword;
+      }
+      const res = await fetch("/api/barter-listings", { headers });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
@@ -1063,6 +1172,71 @@
       allListings = [];
       setMarketplaceViewState("error");
     }
+  }
+
+  function logoutAdmin() {
+    adminPassword = "";
+    try {
+      sessionStorage.removeItem(ADMIN_STORAGE_KEY);
+    } catch {}
+    syncAdminUI();
+    loadMarketplaceListings();
+  }
+
+  function openEditListingModal(item) {
+    if (!editListingDialog || !editListingForm) return;
+    editListingStatus.textContent = "";
+    editListingStatus.className = "form-status";
+
+    document.getElementById("edit-listing-id").value = String(item.id);
+    document.getElementById("edit-member-name").value = item.member_name || "";
+    document.getElementById("edit-member-phone").value = item.admin_phone || item.public_phone || "";
+    document.getElementById("edit-village").value = item.village || "";
+    document.getElementById("edit-district").value = item.district || "";
+    document.getElementById("edit-phone-consent").checked = Boolean(item.share_phone_consent);
+
+    document.getElementById("edit-product-name").value = item.product_name || "";
+    const editCat = document.getElementById("edit-category");
+    editCat.value = item.category || "தானியங்கள்";
+    document.getElementById("edit-description").value = item.product_description || "";
+
+    const editQual = document.getElementById("edit-quality");
+    const qualVal = item.quality || "முதல் தரம்";
+    const matchingQual = Array.from(editQual.options).find(
+      (opt) => opt.value === qualVal || opt.textContent === qualVal
+    );
+    editQual.value = matchingQual ? matchingQual.value : "முதல் தரம்";
+
+    document.getElementById("edit-rate").value =
+      item.rate !== null && item.rate !== undefined ? String(item.rate) : "";
+    document.getElementById("edit-qty").value =
+      item.quantity !== null && item.quantity !== undefined ? String(item.quantity) : "";
+
+    const editUnit = document.getElementById("edit-unit");
+    const unitVal = item.unit || "கிலோ";
+    const matchingUnit = Array.from(editUnit.options).find(
+      (opt) => opt.value === unitVal || opt.textContent === unitVal
+    );
+    editUnit.value = matchingUnit ? matchingUnit.value : "கிலோ";
+
+    document.getElementById("edit-exchange").value = item.exchange_item || "";
+
+    const modeVal = item.trade_mode || "பண்டமாற்று";
+    document.querySelectorAll('input[name="editTradeMode"]').forEach((radio) => {
+      radio.checked = radio.value === modeVal;
+    });
+
+    editListingDialog.showModal();
+  }
+
+  function openDeleteConfirmModal(item) {
+    if (!deleteConfirmDialog) return;
+    pendingDeleteId = item.id;
+    deleteListingStatus.textContent = "";
+    deleteListingStatus.className = "form-status";
+    const loc = [item.village, item.district].filter(Boolean).join(", ") || item.member_location;
+    deleteTargetName.textContent = `${item.product_name} — ${item.member_name} (${loc})`;
+    deleteConfirmDialog.showModal();
   }
 
   function resetMarketplaceFilters() {
@@ -1330,7 +1504,223 @@
     });
   }
 
-  loadMarketplaceListings();
+  // Admin Login, Edit & Delete Handlers
+  if (footerAdminBtn) {
+    footerAdminBtn.addEventListener("click", () => {
+      if (isAdminLoggedIn()) {
+        logoutAdmin();
+        return;
+      }
+      if (adminLoginStatus) {
+        adminLoginStatus.textContent = "";
+        adminLoginStatus.className = "form-status";
+      }
+      if (adminPasswordInput) adminPasswordInput.value = "";
+      adminLoginDialog?.showModal();
+      setTimeout(() => adminPasswordInput?.focus(), 50);
+    });
+  }
+
+  if (adminLogoutBarBtn) {
+    adminLogoutBarBtn.addEventListener("click", logoutAdmin);
+  }
+
+  document.getElementById("close-admin-login-dialog")?.addEventListener("click", () => {
+    adminLoginDialog?.close();
+  });
+  document.getElementById("admin-login-cancel")?.addEventListener("click", () => {
+    adminLoginDialog?.close();
+  });
+
+  if (adminLoginForm) {
+    adminLoginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const pw = (adminPasswordInput?.value || "").trim();
+      if (!pw) {
+        adminLoginStatus.className = "form-status error";
+        adminLoginStatus.textContent = i18n[currentLang].adminErrEmpty;
+        adminPasswordInput?.focus();
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/admin-verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pw })
+        });
+        if (!res.ok) {
+          adminLoginStatus.className = "form-status error";
+          adminLoginStatus.textContent = i18n[currentLang].adminWrongPw;
+          adminPasswordInput?.select();
+          return;
+        }
+        adminPassword = pw;
+        try {
+          sessionStorage.setItem(ADMIN_STORAGE_KEY, pw);
+        } catch {}
+        syncAdminUI();
+        adminLoginDialog?.close();
+        await loadMarketplaceListings();
+      } catch {
+        adminLoginStatus.className = "form-status error";
+        adminLoginStatus.textContent = i18n[currentLang].adminNetworkErr;
+      }
+    });
+  }
+
+  document.getElementById("close-edit-listing-dialog")?.addEventListener("click", () => {
+    editListingDialog?.close();
+  });
+  document.getElementById("cancel-edit-listing-btn")?.addEventListener("click", () => {
+    editListingDialog?.close();
+  });
+
+  if (editListingForm) {
+    editListingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = Number(document.getElementById("edit-listing-id").value);
+      const memberName = document.getElementById("edit-member-name").value.trim();
+      const memberPhone = document.getElementById("edit-member-phone").value.trim();
+      const village = document.getElementById("edit-village").value.trim();
+      const district = document.getElementById("edit-district").value.trim();
+      const sharePhoneConsent = Boolean(document.getElementById("edit-phone-consent").checked);
+      const productName = document.getElementById("edit-product-name").value.trim();
+      const category = document.getElementById("edit-category").value;
+      const productDescription = document.getElementById("edit-description").value.trim();
+      const quality = document.getElementById("edit-quality").value;
+      const rate = document.getElementById("edit-rate").value.trim();
+      const quantity = document.getElementById("edit-qty").value.trim();
+      const unit = document.getElementById("edit-unit").value;
+      const exchangeItem = document.getElementById("edit-exchange").value.trim();
+      const tradeRadio = document.querySelector('input[name="editTradeMode"]:checked');
+      const tradeMode = tradeRadio ? tradeRadio.value : "பண்டமாற்று";
+
+      const phoneDigits = memberPhone.replace(/\D/g, "");
+      if (
+        !id ||
+        !memberName ||
+        phoneDigits.length < 8 ||
+        phoneDigits.length > 15 ||
+        !village ||
+        !district ||
+        !productName ||
+        Number(quantity) <= 0
+      ) {
+        editListingStatus.className = "form-status error";
+        editListingStatus.textContent = i18n[currentLang].editErrRequired;
+        editListingForm.reportValidity();
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/barter-listings", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-password": adminPassword
+          },
+          body: JSON.stringify({
+            id,
+            memberName,
+            memberPhone,
+            memberLocation: `${village}, ${district}`,
+            village,
+            district,
+            sharePhoneConsent,
+            productName,
+            productDescription: productDescription || null,
+            category,
+            quality,
+            quantity,
+            unit,
+            rate: rate || null,
+            exchangeItem: exchangeItem || null,
+            tradeMode
+          })
+        });
+
+        if (res.status === 401) {
+          logoutAdmin();
+          editListingDialog?.close();
+          return;
+        }
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => null);
+          editListingStatus.className = "form-status error";
+          editListingStatus.textContent = errBody?.error || `HTTP ${res.status}`;
+          return;
+        }
+
+        editListingDialog?.close();
+        await loadMarketplaceListings();
+      } catch {
+        editListingStatus.className = "form-status error";
+        editListingStatus.textContent = i18n[currentLang].adminNetworkErr;
+      }
+    });
+  }
+
+  document.getElementById("close-delete-dialog")?.addEventListener("click", () => {
+    deleteConfirmDialog?.close();
+  });
+  document.getElementById("cancel-delete-btn")?.addEventListener("click", () => {
+    deleteConfirmDialog?.close();
+  });
+
+  if (confirmDeleteBtn) {
+    confirmDeleteBtn.addEventListener("click", async () => {
+      if (!pendingDeleteId) return;
+      try {
+        const res = await fetch(`/api/barter-listings?id=${encodeURIComponent(pendingDeleteId)}`, {
+          method: "DELETE",
+          headers: { "x-admin-password": adminPassword }
+        });
+        if (res.status === 401) {
+          logoutAdmin();
+          deleteConfirmDialog?.close();
+          return;
+        }
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => null);
+          deleteListingStatus.className = "form-status error";
+          deleteListingStatus.textContent = errBody?.error || `HTTP ${res.status}`;
+          return;
+        }
+        pendingDeleteId = null;
+        deleteConfirmDialog?.close();
+        await loadMarketplaceListings();
+      } catch {
+        deleteListingStatus.className = "form-status error";
+        deleteListingStatus.textContent = i18n[currentLang].adminNetworkErr;
+      }
+    });
+  }
+
+  // Restore saved admin session if still valid
+  (async function restoreAdminSession() {
+    let saved = "";
+    try {
+      saved = sessionStorage.getItem(ADMIN_STORAGE_KEY) || "";
+    } catch {}
+
+    if (saved) {
+      try {
+        const res = await fetch("/api/admin-verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: saved })
+        });
+        if (res.ok) {
+          adminPassword = saved;
+        } else {
+          sessionStorage.removeItem(ADMIN_STORAGE_KEY);
+        }
+      } catch {}
+    }
+    syncAdminUI();
+    await loadMarketplaceListings();
+  })();
 
   // Scroll reveal animation respecting prefers-reduced-motion
   const revealItems = document.querySelectorAll(".reveal");

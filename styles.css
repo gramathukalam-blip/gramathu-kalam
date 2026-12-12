@@ -374,6 +374,77 @@ a {
   border-color: var(--emerald-800);
 }
 
+.btn-danger {
+  background: #b42318;
+  color: #ffffff;
+  border-color: #912018;
+}
+
+.btn-danger:hover {
+  background: #912018;
+}
+
+/* Admin Bar, Footer Trigger & Card Actions */
+.admin-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900));
+  border: 1.5px solid var(--gold-400);
+  color: var(--gold-200);
+}
+
+.admin-badge {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.footer-admin-btn {
+  border: 1px solid rgba(223, 180, 70, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-200);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-admin-btn:hover {
+  background: var(--gold-300);
+  color: var(--emerald-950);
+}
+
+.market-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--cream-200);
+}
+
+.market-admin-btn {
+  flex: 1;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.delete-target-box {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--cream-100);
+  border: 1px solid var(--cream-200);
+  font-weight: 700;
+  color: var(--emerald-900);
+}
+
 /* 1. Home / Hero */
 .hero {
   position: relative;

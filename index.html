@@ -732,6 +732,13 @@
           </button>
         </div>
 
+        <div class="admin-mode-bar" id="admin-mode-bar" hidden>
+          <span class="admin-badge" data-i18n="adminActiveBadge">நிர்வாகி பயன்முறை (Admin Mode Active)</span>
+          <button type="button" class="btn btn-outline-gold btn-sm" id="admin-logout-bar-btn" data-i18n="adminLogoutBtn">
+            வெளியேறு (Logout)
+          </button>
+        </div>
+
         <div class="marketplace-meta-bar">
           <span id="marketplace-count" class="marketplace-count" aria-live="polite"></span>
           <span class="marketplace-privacy-note" data-i18n="mktPrivacyNote">
@@ -1099,6 +1106,10 @@
         <span>+91 7010857059</span>
         <span>•</span>
         <span>FB / IG / YT: Gramathu Kalam</span>
+        <span>•</span>
+        <button type="button" class="footer-admin-btn" id="footer-admin-btn" data-i18n="adminLoginFooter">
+          Admin Login (நிர்வாகி உள்நுழைவு)
+        </button>
       </div>
     </div>
     <div class="ornament-strip" aria-hidden="true">
@@ -1241,6 +1252,222 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Admin Login Modal -->
+  <dialog class="gk-dialog" id="admin-login-dialog" aria-labelledby="admin-login-title">
+    <form class="dialog-card" id="admin-login-form" novalidate>
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-eyebrow" data-i18n="adminEyebrow">கிராமத்து களம் • நிர்வாகம்</span>
+          <h3 id="admin-login-title" data-i18n="adminLoginTitle">நிர்வாகி உள்நுழைவு (Admin Login)</h3>
+        </div>
+        <button type="button" class="dialog-close" id="close-admin-login-dialog" aria-label="Close admin login modal">✕</button>
+      </div>
+      <p class="dialog-desc" data-i18n="adminLoginDesc">
+        பொருட்களைத் திருத்த அல்லது நீக்க நிர்வாகி கடவுச்சொல்லை உள்ளிடவும்.
+      </p>
+      <div class="field">
+        <label for="admin-password-input" data-i18n="adminPasswordLabel">கடவுச்சொல் (Admin Password)</label>
+        <input
+          id="admin-password-input"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          data-i18n-placeholder="adminPasswordPh"
+          placeholder="நிர்வாகி கடவுச்சொல்..."
+        />
+      </div>
+      <div class="form-status" id="admin-login-status" role="status" aria-live="polite"></div>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-gold" id="admin-login-submit" data-i18n="adminLoginSubmit">
+          உள்நுழைக (Login)
+        </button>
+        <button type="button" class="btn btn-outline-emerald" id="admin-login-cancel" data-i18n="btnCancel">
+          ரத்து செய்
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: Edit Marketplace Listing Modal -->
+  <dialog class="gk-dialog gk-dialog-wide" id="edit-listing-dialog" aria-labelledby="edit-listing-title">
+    <form class="dialog-card scheme-dialog-card" id="edit-listing-form" novalidate>
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-eyebrow" data-i18n="editEyebrow">நிர்வாகி திருத்தம் • Admin Edit</span>
+          <h3 id="edit-listing-title" data-i18n="editModalTitle">பொருள் விவரத்தைத் திருத்து (Edit Listing)</h3>
+        </div>
+        <button type="button" class="dialog-close" id="close-edit-listing-dialog" aria-label="Close edit modal">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-listing-id" name="id" />
+
+      <div class="barter-steps-grid">
+        <fieldset class="barter-fieldset">
+          <legend data-i18n="bStep1">1. உறுப்பினர் விவரம்</legend>
+
+          <div class="field">
+            <label for="edit-member-name">
+              <span data-i18n="bNameLabel">பெயர்</span> <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input id="edit-member-name" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="edit-member-phone">
+              <span data-i18n="bPhoneLabel">தொடர்பு எண்</span> <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input id="edit-member-phone" type="tel" required pattern="[0-9+\-\s]{8,15}" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="edit-village">
+                <span data-i18n="bVillageLabel">ஊர் (Village)</span> <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input id="edit-village" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="edit-district">
+                <span data-i18n="bDistrictLabel">மாவட்டம் (District)</span> <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input id="edit-district" type="text" list="tn-districts" required />
+            </div>
+          </div>
+
+          <label class="consent-check" for="edit-phone-consent">
+            <input id="edit-phone-consent" type="checkbox" />
+            <span data-i18n="bPhoneConsent">
+              பொருட்கள் சந்தையில் எனது தொடர்பு எண்ணைப் பொதுவாகக் காட்ட சம்மதிக்கிறேன் (விருப்பத் தேர்வு)
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset class="barter-fieldset">
+          <legend data-i18n="bStep2">2. பொருள் விவரம்</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="edit-product-name">
+                <span data-i18n="bProdLabel">Product Name</span> <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input id="edit-product-name" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="edit-category" data-i18n="bCatLabel">வகை (Category)</label>
+              <select id="edit-category">
+                <option value="தானியங்கள்" data-i18n="bCatGrains">தானியங்கள்</option>
+                <option value="பருப்பு & எண்ணெய்" data-i18n="bCatPulses">பருப்பு &amp; எண்ணெய்</option>
+                <option value="காய்கறி & பழங்கள்" data-i18n="bCatProduce">காய்கறி &amp; பழங்கள்</option>
+                <option value="தேன் & இயற்கை பொருட்கள்" data-i18n="bCatNatural">தேன் &amp; இயற்கை பொருட்கள்</option>
+                <option value="கைவினைப் பொருட்கள்" data-i18n="bCatCrafts">கைவினைப் பொருட்கள்</option>
+                <option value="மற்றவை" data-i18n="bCatOther">மற்றவை</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edit-description" data-i18n="bDescLabel">பொருள் விளக்கம் (Description)</label>
+            <textarea id="edit-description" rows="2" maxlength="500"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="edit-quality" data-i18n="bQualLabel">Quality – தரம்</label>
+              <select id="edit-quality">
+                <option value="முதல் தரம்" data-i18n="bQual1">முதல் தரம்</option>
+                <option value="இரண்டாம் தரம்" data-i18n="bQual2">இரண்டாம் தரம்</option>
+                <option value="இயற்கை / நஞ்சில்லா தரம்" data-i18n="bQual3">இயற்கை / நஞ்சில்லா தரம்</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="edit-rate" data-i18n="bRateLabel">Rate – ஒரு யூனிட்டின் விலை (₹)</label>
+              <input id="edit-rate" type="number" min="0" step="any" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edit-qty">
+              <span data-i18n="bQtyLabel">Quantity – அளவு</span> <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="qty-group">
+              <input id="edit-qty" type="number" min="0.1" step="any" required />
+              <select id="edit-unit" aria-label="Edit quantity unit">
+                <option value="கிலோ" data-i18n="bUnitKg">கிலோ</option>
+                <option value="லிட்டர்" data-i18n="bUnitLitre">லிட்டர்</option>
+                <option value="மூட்டை" data-i18n="bUnitBag">மூட்டை</option>
+                <option value="எண்ணிக்கை" data-i18n="bUnitPcs">எண்ணிக்கை</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edit-exchange" data-i18n="bExchangeLabel">மாற்றாகத் தேவைப்படும் பொருள்</label>
+            <input id="edit-exchange" type="text" />
+          </div>
+
+          <fieldset class="trade-mode-fieldset">
+            <legend data-i18n="bTradeLabel">வணிக முறை</legend>
+            <div class="trade-mode-options">
+              <label class="trade-pill">
+                <input type="radio" name="editTradeMode" value="பண விற்பனை" />
+                <span data-i18n="bTradeCash">பண விற்பனை</span>
+              </label>
+              <label class="trade-pill">
+                <input type="radio" name="editTradeMode" value="பண்டமாற்று" />
+                <span data-i18n="bTradeBarter">பண்டமாற்று</span>
+              </label>
+              <label class="trade-pill">
+                <input type="radio" name="editTradeMode" value="இரண்டும்" />
+                <span data-i18n="bTradeBoth">இரண்டும்</span>
+              </label>
+            </div>
+          </fieldset>
+        </fieldset>
+      </div>
+
+      <div class="form-status" id="edit-listing-status" role="status" aria-live="polite"></div>
+
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-gold" id="save-edit-listing-btn" data-i18n="editSaveBtn">
+          மாற்றங்களைச் சேமி (Save Changes)
+        </button>
+        <button type="button" class="btn btn-outline-emerald" id="cancel-edit-listing-btn" data-i18n="btnCancel">
+          ரத்து செய்
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: Delete Confirmation Modal -->
+  <dialog class="gk-dialog" id="delete-confirm-dialog" aria-labelledby="delete-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-eyebrow" data-i18n="deleteEyebrow">நிர்வாகி உறுதிப்படுத்தல்</span>
+          <h3 id="delete-dialog-title" data-i18n="deleteModalTitle">பொருளை நீக்கவா? (Delete Listing)</h3>
+        </div>
+        <button type="button" class="dialog-close" id="close-delete-dialog" aria-label="Close delete confirmation">✕</button>
+      </div>
+      <p class="dialog-desc" id="delete-confirm-prompt" data-i18n="deleteConfirmPrompt">
+        இந்தப் பொருளை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?
+      </p>
+      <p class="delete-target-box" id="delete-target-name"></p>
+      <div class="form-status" id="delete-listing-status" role="status" aria-live="polite"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn" data-i18n="deleteConfirmBtn">
+          ஆம், நீக்கு (Delete)
+        </button>
+        <button type="button" class="btn btn-outline-emerald" id="cancel-delete-btn" data-i18n="btnCancel">
+          ரத்து செய்
+        </button>
       </div>
     </div>
   </dialog>

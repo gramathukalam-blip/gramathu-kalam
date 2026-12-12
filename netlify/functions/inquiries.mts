@@ -1,7 +1,10 @@
 import type { Config } from "@netlify/functions";
 import { getDatabase } from "@netlify/database";
+import { normalizePhone, sanitizeText } from "./lib/sanitize.ts";
 
 const db = getDatabase();
+
+const ALLOWED_SERVICES = new Set(["esevai", "barter", "pattasu", "general"]);
 
 interface InquiryPayload {
   name?: string;
@@ -22,12 +25,14 @@ export default async (req: Request) => {
     return Response.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  const name = String(body.name ?? "").trim().slice(0, 120);
-  const phone = String(body.phone ?? "").trim().slice(0, 24);
-  const serviceType = String(body.serviceType ?? "general").trim().slice(0, 80);
-  const message = String(body.message ?? "").trim().slice(0, 1000) || null;
+  const name = sanitizeText(body.name, 120);
+  const phone = normalizePhone(body.phone);
+  const phoneDigits = phone.replace(/\D/g, "");
+  const rawService = sanitizeText(body.serviceType ?? "general", 40);
+  const serviceType = ALLOWED_SERVICES.has(rawService) ? rawService : "general";
+  const message = sanitizeText(body.message, 1000) || null;
 
-  if (!name || phone.length < 8) {
+  if (!name || phoneDigits.length < 8 || phoneDigits.length > 15) {
     return Response.json(
       { error: "Please provide a valid name and phone number." },
       { status: 400 }

@@ -72,6 +72,22 @@ a {
   outline-offset: 3px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -196,12 +212,12 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 0.95rem;
 }
 
 .main-nav a {
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: rgba(253, 249, 239, 0.9);
   padding: 0.35rem 0;
@@ -924,103 +940,336 @@ a {
   justify-content: flex-end;
 }
 
-.barter-board {
-  margin-top: 1.75rem;
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
   background: #ffffff;
   border: 1px solid var(--cream-200);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 2.5vw, 1.85rem);
-  box-shadow: var(--shadow-card);
+  font-size: 0.82rem;
+  color: var(--ink-700);
+  cursor: pointer;
 }
 
-.barter-board-head {
+.consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.15rem;
+  accent-color: var(--emerald-900);
+  flex-shrink: 0;
+}
+
+/* 3C. Public Barter Marketplace ("பொருட்கள் சந்தை") */
+.marketplace-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(223, 180, 70, 0.14), transparent 38%),
+    var(--cream-50);
+  border-top: 1px solid var(--cream-200);
+}
+
+.marketplace-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.marketplace-header .section-title {
+  color: var(--emerald-900);
+  margin-bottom: 0.45rem;
+}
+
+.marketplace-header .section-desc {
+  max-width: 60ch;
+}
+
+.marketplace-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.marketplace-toolbar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 0.75rem;
+  background: #ffffff;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cream-200);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 0.9rem;
+}
+
+.marketplace-toolbar > * {
+  min-width: 0;
+}
+
+.marketplace-toolbar input,
+.marketplace-toolbar select {
+  width: 100%;
+  height: 46px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cbd6ce;
+  background: var(--cream-50);
+  color: var(--ink-900);
+}
+
+.marketplace-toolbar input:focus,
+.marketplace-toolbar select:focus {
+  border-color: var(--emerald-800);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(7, 93, 57, 0.15);
+  outline: none;
+}
+
+.marketplace-meta-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
 }
 
-.barter-board-head h3 {
-  margin: 0;
-  font-size: 1.18rem;
+.marketplace-count {
+  font-weight: 700;
   color: var(--emerald-900);
 }
 
-.barter-board-head p {
-  margin: 0.15rem 0 0;
-  font-size: 0.84rem;
-  color: var(--ink-700);
+.marketplace-privacy-note {
+  color: var(--ink-500);
 }
 
-.barter-board-empty {
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--cream-50);
-  border: 1px dashed var(--cream-200);
-  color: var(--ink-700);
-  font-size: 0.88rem;
-}
-
-.barter-board-grid {
+.marketplace-loading {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 1.25rem;
 }
 
-.barter-listing-card {
-  background: var(--cream-50);
+.skeleton-card {
+  height: 280px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, #efe7d4 25%, #f8f3e7 50%, #efe7d4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
   border: 1px solid var(--cream-200);
-  border-radius: var(--radius-md);
-  padding: 1rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.marketplace-state {
+  background: #ffffff;
+  border: 1.5px dashed var(--gold-400);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
   display: grid;
-  gap: 0.4rem;
+  gap: 1rem;
+  justify-items: center;
 }
 
-.barter-listing-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.barter-listing-top strong {
-  color: var(--emerald-900);
-  font-size: 0.98rem;
-}
-
-.barter-listing-badge {
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: var(--emerald-900);
-  color: var(--gold-200);
-  white-space: nowrap;
-}
-
-.barter-listing-meta {
-  font-size: 0.84rem;
+.marketplace-state p {
+  margin: 0;
+  max-width: 52ch;
   color: var(--ink-700);
 }
 
-.barter-listing-exchange {
-  font-size: 0.82rem;
-  color: var(--gold-600);
+.marketplace-error {
+  border-color: #d97757;
+  background: #fff7f5;
+}
+
+.marketplace-error p {
+  color: #91240f;
   font-weight: 600;
 }
 
+.marketplace-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.market-card {
+  background: #ffffff;
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.market-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-400);
+  box-shadow: 0 20px 40px -14px rgba(4, 65, 40, 0.2);
+}
+
+.market-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.market-cat-badge {
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--cream-100);
+  color: var(--emerald-900);
+  border: 1px solid var(--cream-200);
+}
+
+.market-mode-badge {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--emerald-900);
+  color: var(--gold-200);
+}
+
+.market-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--emerald-900);
+  line-height: 1.3;
+}
+
+.market-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-700);
+}
+
+.market-specs {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.market-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.market-spec-row dt {
+  color: var(--ink-500);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.market-spec-row dd {
+  margin: 0;
+  color: var(--ink-900);
+  font-weight: 700;
+  text-align: right;
+}
+
+.market-exchange-box {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(223, 180, 70, 0.14);
+  border-left: 3px solid var(--gold-500);
+  font-size: 0.84rem;
+  color: var(--ink-900);
+}
+
+.market-exchange-box strong {
+  color: var(--gold-600);
+}
+
+.market-card-foot {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--cream-200);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.market-member {
+  font-size: 0.82rem;
+  color: var(--ink-700);
+  font-weight: 600;
+}
+
+.market-contact-link {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+}
+
 @media (max-width: 980px) {
-  .barter-board-grid {
+  .marketplace-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mkt-search-wrap {
+    grid-column: span 2;
+  }
+
+  .marketplace-grid,
+  .marketplace-loading {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .barter-board-grid {
+  .marketplace-toolbar,
+  .marketplace-grid,
+  .marketplace-loading {
     grid-template-columns: 1fr;
+  }
+
+  .mkt-search-wrap {
+    grid-column: span 1;
+  }
+
+  .marketplace-top-actions {
+    width: 100%;
+  }
+
+  .marketplace-top-actions .btn {
+    flex: 1;
   }
 }
 

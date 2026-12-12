@@ -88,6 +88,7 @@
         <a href="#home" data-i18n="navHome">முகப்பு</a>
         <a href="#about" data-i18n="navAbout">எங்களைப் பற்றி</a>
         <a href="#services" data-i18n="navServices">சேவைகள்</a>
+        <a href="#marketplace" data-i18n="navMarketplace">பொருட்கள் சந்தை</a>
         <a href="#gallery" data-i18n="navGallery">புகைப்படங்கள்</a>
         <a href="#contact" data-i18n="navContact">தொடர்புக்கு</a>
       </nav>
@@ -462,37 +463,107 @@
                 />
               </div>
 
-              <div class="field">
-                <label for="barter-location">
-                  <span data-i18n="bLocLabel">ஊர் / மாவட்டம்</span> <span class="req" aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="barter-location"
-                  name="memberLocation"
-                  type="text"
-                  required
-                  data-i18n-placeholder="bLocPh"
-                  placeholder="எ.கா. மதுரை / தஞ்சாவூர்"
-                />
+              <div class="field-row">
+                <div class="field">
+                  <label for="barter-village">
+                    <span data-i18n="bVillageLabel">ஊர் (Village)</span> <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="barter-village"
+                    name="village"
+                    type="text"
+                    required
+                    data-i18n-placeholder="bVillagePh"
+                    placeholder="எ.கா. மேலூர் / நந்திவரம்"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="barter-district">
+                    <span data-i18n="bDistrictLabel">மாவட்டம் (District)</span> <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="barter-district"
+                    name="district"
+                    type="text"
+                    list="tn-districts"
+                    required
+                    data-i18n-placeholder="bDistrictPh"
+                    placeholder="எ.கா. மதுரை / செங்கல்பட்டு"
+                  />
+                  <datalist id="tn-districts">
+                    <option value="செங்கல்பட்டு"></option>
+                    <option value="சென்னை"></option>
+                    <option value="மதுரை"></option>
+                    <option value="தஞ்சாவூர்"></option>
+                    <option value="திருச்சிராப்பள்ளி"></option>
+                    <option value="கோயம்புத்தூர்"></option>
+                    <option value="சேலம்"></option>
+                    <option value="திருநெல்வேலி"></option>
+                    <option value="ஈரோடு"></option>
+                    <option value="காஞ்சிபுரம்"></option>
+                    <option value="விழுப்புரம்"></option>
+                    <option value="திருவண்ணாமலை"></option>
+                    <option value="புதுக்கோட்டை"></option>
+                    <option value="தூத்துக்குடி"></option>
+                  </datalist>
+                </div>
               </div>
+
+              <label class="consent-check" for="barter-phone-consent">
+                <input
+                  id="barter-phone-consent"
+                  name="sharePhoneConsent"
+                  type="checkbox"
+                />
+                <span data-i18n="bPhoneConsent">
+                  பொருட்கள் சந்தையில் எனது தொடர்பு எண்ணைப் பொதுவாகக் காட்ட சம்மதிக்கிறேன் (விருப்பத் தேர்வு)
+                </span>
+              </label>
             </fieldset>
 
             <!-- Step 2: Product Details -->
             <fieldset class="barter-fieldset">
               <legend data-i18n="bStep2">2. பொருள் விவரம்</legend>
 
+              <div class="field-row">
+                <div class="field">
+                  <label for="barter-product">
+                    <span data-i18n="bProdLabel">Product Name</span> <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="barter-product"
+                    name="productName"
+                    type="text"
+                    required
+                    data-i18n-placeholder="bProdPh"
+                    placeholder="எ.கா. பாரம்பரிய நெல் / தினை / தேன்"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="barter-category" data-i18n="bCatLabel">வகை (Category)</label>
+                  <select id="barter-category" name="category">
+                    <option value="தானியங்கள்" data-i18n="bCatGrains">தானியங்கள்</option>
+                    <option value="பருப்பு & எண்ணெய்" data-i18n="bCatPulses">பருப்பு &amp; எண்ணெய்</option>
+                    <option value="காய்கறி & பழங்கள்" data-i18n="bCatProduce">காய்கறி &amp; பழங்கள்</option>
+                    <option value="தேன் & இயற்கை பொருட்கள்" data-i18n="bCatNatural">தேன் &amp; இயற்கை பொருட்கள்</option>
+                    <option value="கைவினைப் பொருட்கள்" data-i18n="bCatCrafts">கைவினைப் பொருட்கள்</option>
+                    <option value="மற்றவை" data-i18n="bCatOther">மற்றவை</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="field">
-                <label for="barter-product">
-                  <span data-i18n="bProdLabel">Product Name</span> <span class="req" aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="barter-product"
-                  name="productName"
-                  type="text"
-                  required
-                  data-i18n-placeholder="bProdPh"
-                  placeholder="எ.கா. பாரம்பரிய நெல் / தினை / தேன்"
-                />
+                <label for="barter-description" data-i18n="bDescLabel">பொருள் விளக்கம் (Description)</label>
+                <textarea
+                  id="barter-description"
+                  name="productDescription"
+                  rows="2"
+                  maxlength="500"
+                  data-i18n-placeholder="bDescPh"
+                  placeholder="பொருளின் வகை, அறுவடை விவரம் அல்லது சிறப்புத் தன்மை..."
+                ></textarea>
               </div>
 
               <div class="field-row">
@@ -579,6 +650,9 @@
           <pre class="barter-preview" id="barter-preview" hidden></pre>
 
           <div class="barter-actions">
+            <a href="#marketplace" class="btn btn-outline-emerald" data-i18n="bViewMarketBtn">
+              பொருட்கள் சந்தையைப் பார்க்க
+            </a>
             <button type="button" class="btn btn-gold" id="copy-barter-btn" data-i18n="bCopyBtn">
               பதிவு விவரங்களை நகலெடுக்கவும்
             </button>
@@ -587,23 +661,118 @@
             </button>
           </div>
         </form>
+      </div>
+    </section>
 
-        <!-- Live Barter Listings powered by Netlify Database -->
-        <div class="barter-board reveal" id="barter-board">
-          <div class="barter-board-head">
-            <div>
-              <h3 data-i18n="bBoardTitle">சமீபத்திய பண்டமாற்றுப் பட்டியல்</h3>
-              <p data-i18n="bBoardSub">உறுப்பினர்கள் பதிவு செய்த விளைபொருட்கள் (Netlify Database)</p>
-            </div>
-            <button type="button" class="btn btn-outline-emerald btn-sm" id="refresh-barter-btn" data-i18n="bBoardRefresh">
+    <!-- 3C. Public Barter Marketplace ("பொருட்கள் சந்தை") -->
+    <section class="section marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
+      <div class="container">
+        <div class="marketplace-header reveal">
+          <div>
+            <p class="eyebrow" data-i18n="mktEyebrow">பண்டமாற்று வணிகம் • பொதுச் சந்தை</p>
+            <h2 class="section-title" id="marketplace-title" data-i18n="mktTitle">பொருட்கள் சந்தை</h2>
+            <p class="section-desc" data-i18n="mktDesc">
+              உறுப்பினர்கள் பதிவு செய்த இயற்கை விளைபொருட்கள் மற்றும் பண்டமாற்றுப் பொருட்களைத் தேடி நேரடியாகத் தொடர்பு கொள்ளலாம்.
+            </p>
+          </div>
+          <div class="marketplace-top-actions">
+            <a href="#barter-register" class="btn btn-gold" data-focus-barter data-i18n="mktRegisterBtn">
+              பொருள் பதிவு செய்ய
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline-emerald"
+              id="marketplace-refresh-btn"
+              data-i18n="mktRefreshBtn"
+            >
               புதுப்பிக்க
             </button>
           </div>
-          <p class="barter-board-empty" id="barter-board-empty" data-i18n="bBoardEmpty">
-            Netlify Database இணைக்கப்பட்டதும் பதிவு செய்யப்பட்ட பொருட்கள் இங்கே காண்பிக்கப்படும்.
-          </p>
-          <div class="barter-board-grid" id="barter-board-grid"></div>
         </div>
+
+        <div class="marketplace-toolbar reveal" role="search" aria-label="Search and filter barter products">
+          <div class="mkt-search-wrap">
+            <label class="sr-only" for="marketplace-search" data-i18n="mktSearchLabel">பொருள் அல்லது ஊர் தேடல்</label>
+            <input
+              id="marketplace-search"
+              type="search"
+              data-i18n-placeholder="mktSearchPh"
+              placeholder="பொருள் பெயர், ஊர் அல்லது மாவட்டம் தேடவும்..."
+            />
+          </div>
+
+          <div class="mkt-filter-wrap">
+            <label class="sr-only" for="marketplace-category" data-i18n="mktCatLabel">வகை</label>
+            <select id="marketplace-category">
+              <option value="all" data-i18n="mktAllCats">அனைத்து வகைகளும்</option>
+              <option value="தானியங்கள்" data-i18n="bCatGrains">தானியங்கள்</option>
+              <option value="பருப்பு & எண்ணெய்" data-i18n="bCatPulses">பருப்பு &amp; எண்ணெய்</option>
+              <option value="காய்கறி & பழங்கள்" data-i18n="bCatProduce">காய்கறி &amp; பழங்கள்</option>
+              <option value="தேன் & இயற்கை பொருட்கள்" data-i18n="bCatNatural">தேன் &amp; இயற்கை பொருட்கள்</option>
+              <option value="கைவினைப் பொருட்கள்" data-i18n="bCatCrafts">கைவினைப் பொருட்கள்</option>
+              <option value="மற்றவை" data-i18n="bCatOther">மற்றவை</option>
+            </select>
+          </div>
+
+          <div class="mkt-filter-wrap">
+            <label class="sr-only" for="marketplace-district" data-i18n="mktDistLabel">மாவட்டம்</label>
+            <select id="marketplace-district">
+              <option value="all" data-i18n="mktAllDists">அனைத்து மாவட்டங்களும்</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-emerald btn-sm"
+            id="marketplace-reset-btn"
+            hidden
+            data-i18n="mktResetBtn"
+          >
+            வடிகட்டலை நீக்கு
+          </button>
+        </div>
+
+        <div class="marketplace-meta-bar">
+          <span id="marketplace-count" class="marketplace-count" aria-live="polite"></span>
+          <span class="marketplace-privacy-note" data-i18n="mktPrivacyNote">
+            உறுப்பினரின் அனுமதி இல்லாமல் தனிப்பட்ட தொலைபேசி எண்கள் பகிரப்படாது.
+          </span>
+        </div>
+
+        <!-- Loading State -->
+        <div class="marketplace-loading" id="marketplace-loading" hidden aria-live="polite" aria-busy="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Error State -->
+        <div class="marketplace-state marketplace-error" id="marketplace-error" hidden role="alert">
+          <p id="marketplace-error-text" data-i18n="mktErrorText">
+            பொருட்கள் பட்டியலைப் பெற முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.
+          </p>
+          <button type="button" class="btn btn-emerald btn-sm" id="marketplace-retry-btn" data-i18n="mktRetryBtn">
+            மீண்டும் முயற்சிக்கவும்
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="marketplace-state marketplace-empty" id="marketplace-empty" hidden>
+          <p id="marketplace-empty-text" data-i18n="mktEmptyText">
+            தற்போது பொருத்தமான பொருட்கள் இல்லை. உங்கள் விளைபொருளை முதலில் பதிவு செய்யுங்கள்!
+          </p>
+          <div class="marketplace-empty-actions">
+            <button type="button" class="btn btn-outline-emerald btn-sm" id="marketplace-clear-empty-btn" hidden data-i18n="mktResetBtn">
+              வடிகட்டலை நீக்கு
+            </button>
+            <a href="#barter-register" class="btn btn-gold btn-sm" data-focus-barter data-i18n="mktRegisterBtn">
+              பொருள் பதிவு செய்ய
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="marketplace-grid" id="marketplace-grid"></div>
       </div>
     </section>
 
@@ -922,6 +1091,7 @@
         <a href="#home" data-i18n="navHome">முகப்பு</a>
         <a href="#about" data-i18n="navAbout">எங்களைப் பற்றி</a>
         <a href="#services" data-i18n="navServices">சேவைகள்</a>
+        <a href="#marketplace" data-i18n="navMarketplace">பொருட்கள் சந்தை</a>
         <a href="#gallery" data-i18n="navGallery">புகைப்படங்கள்</a>
         <a href="#contact" data-i18n="navContact">தொடர்புக்கு</a>
       </div>

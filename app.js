@@ -8,6 +8,7 @@
       navHome: "முகப்பு",
       navAbout: "எங்களைப் பற்றி",
       navServices: "சேவைகள்",
+      navMarketplace: "பொருட்கள் சந்தை",
       navGallery: "புகைப்படங்கள்",
       navContact: "தொடர்புக்கு",
       headerCta: "வாட்ஸ்அப்",
@@ -85,11 +86,24 @@
       bNamePh: "உங்கள் முழுப் பெயர்",
       bPhoneLabel: "தொடர்பு எண்",
       bPhonePh: "+91 98765 43210",
-      bLocLabel: "ஊர் / மாவட்டம்",
-      bLocPh: "எ.கா. மதுரை / தஞ்சாவூர்",
+      bVillageLabel: "ஊர் (Village)",
+      bVillagePh: "எ.கா. மேலூர் / நந்திவரம்",
+      bDistrictLabel: "மாவட்டம் (District)",
+      bDistrictPh: "எ.கா. மதுரை / செங்கல்பட்டு",
+      bPhoneConsent:
+        "பொருட்கள் சந்தையில் எனது தொடர்பு எண்ணைப் பொதுவாகக் காட்ட சம்மதிக்கிறேன் (விருப்பத் தேர்வு)",
       bStep2: "2. பொருள் விவரம்",
       bProdLabel: "Product Name",
       bProdPh: "எ.கா. பாரம்பரிய நெல் / தினை / தேன்",
+      bCatLabel: "வகை (Category)",
+      bCatGrains: "தானியங்கள்",
+      bCatPulses: "பருப்பு & எண்ணெய்",
+      bCatProduce: "காய்கறி & பழங்கள்",
+      bCatNatural: "தேன் & இயற்கை பொருட்கள்",
+      bCatCrafts: "கைவினைப் பொருட்கள்",
+      bCatOther: "மற்றவை",
+      bDescLabel: "பொருள் விளக்கம் (Description)",
+      bDescPh: "பொருளின் வகை, அறுவடை விவரம் அல்லது சிறப்புத் தன்மை...",
       bQualLabel: "Quality – தரம்",
       bQual1: "முதல் தரம்",
       bQual2: "இரண்டாம் தரம்",
@@ -108,17 +122,40 @@
       bTradeCash: "பண விற்பனை",
       bTradeBarter: "பண்டமாற்று",
       bTradeBoth: "இரண்டும்",
+      bViewMarketBtn: "பொருட்கள் சந்தையைப் பார்க்க",
       bCopyBtn: "பதிவு விவரங்களை நகலெடுக்கவும்",
       bSubmitWaBtn: "பதிவு செய்து வாட்ஸ்அப்பில் அனுப்புக",
       bErrRequired: "தயவுசெய்து * குறியிட்ட அனைத்து கட்டாய விவரங்களையும் பூர்த்தி செய்யவும்.",
       bCopiedMsg: "பதிவு விவரங்கள் நகலெடுக்கப்பட்டன! கீழே சரிபார்த்துப் பகிரலாம்.",
       bWaSuccessMsg: "உறுப்பினர் பதிவு தயார்! வாட்ஸ்அப் சாளரம் திறக்கப்படுகிறது.",
-      bDbSavedMsg: "தரவுத்தளத்தில் சேமிக்கப்பட்டது! வாட்ஸ்அப் சாளரம் திறக்கப்படுகிறது.",
-      bBoardTitle: "சமீபத்திய பண்டமாற்றுப் பட்டியல்",
-      bBoardSub: "உறுப்பினர்கள் பதிவு செய்த விளைபொருட்கள் (Netlify Database)",
-      bBoardRefresh: "புதுப்பிக்க",
-      bBoardEmpty: "Netlify Database இணைக்கப்பட்டதும் பதிவு செய்யப்பட்ட பொருட்கள் இங்கே காண்பிக்கப்படும்.",
-      bBoardNoRows: "இதுவரை பதிவுகள் இல்லை. முதல் உறுப்பினராகப் பதிவு செய்யுங்கள்!",
+      bDbSavedMsg: "பொருட்கள் சந்தையில் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!",
+      mktEyebrow: "பண்டமாற்று வணிகம் • பொதுச் சந்தை",
+      mktTitle: "பொருட்கள் சந்தை",
+      mktDesc:
+        "உறுப்பினர்கள் பதிவு செய்த இயற்கை விளைபொருட்கள் மற்றும் பண்டமாற்றுப் பொருட்களைத் தேடி நேரடியாகத் தொடர்பு கொள்ளலாம்.",
+      mktRegisterBtn: "பொருள் பதிவு செய்ய",
+      mktRefreshBtn: "புதுப்பிக்க",
+      mktSearchLabel: "பொருள் அல்லது ஊர் தேடல்",
+      mktSearchPh: "பொருள் பெயர், ஊர் அல்லது மாவட்டம் தேடவும்...",
+      mktCatLabel: "வகை",
+      mktAllCats: "அனைத்து வகைகளும்",
+      mktDistLabel: "மாவட்டம்",
+      mktAllDists: "அனைத்து மாவட்டங்களும்",
+      mktResetBtn: "வடிகட்டலை நீக்கு",
+      mktPrivacyNote: "உறுப்பினரின் அனுமதி இல்லாமல் தனிப்பட்ட தொலைபேசி எண்கள் பகிரப்படாது.",
+      mktErrorText: "பொருட்கள் பட்டியலைப் பெற முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+      mktRetryBtn: "மீண்டும் முயற்சிக்கவும்",
+      mktEmptyText: "தற்போது பதிவு செய்யப்பட்ட பொருட்கள் இல்லை. உங்கள் விளைபொருளை முதலில் பதிவு செய்யுங்கள்!",
+      mktNoMatchesText: "உங்கள் தேடல் அல்லது வடிகட்டலுக்குப் பொருத்தமான பொருட்கள் இல்லை.",
+      mktQtyLabel: "கிடைக்கும் அளவு",
+      mktPriceLabel: "விலை / மதிப்பு",
+      mktLocationLabel: "ஊர் & மாவட்டம்",
+      mktExchangeLabel: "மாற்றாகத் தேவைப்படும் பொருள்",
+      mktBarterRateFallback: "பண்டமாற்று பரிமாற்றம்",
+      mktDescFallback: "தரமான கிராமிய விளைபொருள்.",
+      mktContactShop: "களம் வழியாகக் கேட்க",
+      mktDirectCall: "அழைக்க",
+      mktCountPrefix: "மொத்தப் பொருட்கள்:",
       heritageEyebrow: "மண்ணும் மனமும்",
       heritageTitle: "ஐந்திணைப் பாரம்பரியத்தின் அடையாளம்",
       heritageDesc:
@@ -195,6 +232,7 @@
       navHome: "Home",
       navAbout: "About Us",
       navServices: "Our Services",
+      navMarketplace: "Marketplace",
       navGallery: "Gallery",
       navContact: "Contact Us",
       headerCta: "WhatsApp",
@@ -272,11 +310,24 @@
       bNamePh: "Your full name",
       bPhoneLabel: "Contact Number",
       bPhonePh: "+91 98765 43210",
-      bLocLabel: "Village / District",
-      bLocPh: "e.g. Madurai / Thanjavur",
+      bVillageLabel: "Village / Town",
+      bVillagePh: "e.g. Melur / Nandivaram",
+      bDistrictLabel: "District",
+      bDistrictPh: "e.g. Madurai / Chengalpattu",
+      bPhoneConsent:
+        "I consent to display my contact number publicly on the Marketplace listing (optional)",
       bStep2: "2. Product Details",
       bProdLabel: "Product Name",
       bProdPh: "e.g. Heritage Paddy / Millet / Honey",
+      bCatLabel: "Category",
+      bCatGrains: "Grains & Millets",
+      bCatPulses: "Pulses & Oils",
+      bCatProduce: "Vegetables & Fruits",
+      bCatNatural: "Honey & Natural Goods",
+      bCatCrafts: "Handicrafts",
+      bCatOther: "Others",
+      bDescLabel: "Product Description",
+      bDescPh: "Mention variety, harvest season, or organic details...",
       bQualLabel: "Quality – தரம்",
       bQual1: "First Quality (முதல் தரம்)",
       bQual2: "Standard Quality (இரண்டாம் தரம்)",
@@ -295,17 +346,40 @@
       bTradeCash: "Cash Sale (பண விற்பனை)",
       bTradeBarter: "Barter (பண்டமாற்று)",
       bTradeBoth: "Both (இரண்டும்)",
+      bViewMarketBtn: "Browse Marketplace",
       bCopyBtn: "Copy Registration Details",
       bSubmitWaBtn: "Save & Send via WhatsApp",
       bErrRequired: "Please fill in all required (*) member and product fields.",
       bCopiedMsg: "Registration details copied! Preview shown below.",
       bWaSuccessMsg: "Registration summary ready! Opening WhatsApp.",
-      bDbSavedMsg: "Saved to Netlify Database! Opening WhatsApp.",
-      bBoardTitle: "Recent Community Barter Listings",
-      bBoardSub: "Registered produce & items (powered by Netlify Database)",
-      bBoardRefresh: "Refresh",
-      bBoardEmpty: "Submitted listings will appear here once connected to Netlify Database.",
-      bBoardNoRows: "No listings yet. Be the first member to register above!",
+      bDbSavedMsg: "Saved and published to Marketplace!",
+      mktEyebrow: "Pandamaatru Vanigam • Public Marketplace",
+      mktTitle: "பொருட்கள் சந்தை (Products Marketplace)",
+      mktDesc:
+        "Browse active barter and farm produce listings registered by community members and connect safely.",
+      mktRegisterBtn: "List a Product",
+      mktRefreshBtn: "Refresh",
+      mktSearchLabel: "Search by product or location",
+      mktSearchPh: "Search product name, village, or district...",
+      mktCatLabel: "Category",
+      mktAllCats: "All Categories",
+      mktDistLabel: "District",
+      mktAllDists: "All Districts",
+      mktResetBtn: "Clear Filters",
+      mktPrivacyNote: "Personal phone numbers are hidden unless explicitly permitted by the member.",
+      mktErrorText: "Could not load marketplace listings right now. Please try again.",
+      mktRetryBtn: "Retry",
+      mktEmptyText: "No active listings yet. Be the first member to register a product!",
+      mktNoMatchesText: "No listings match your current search or filters.",
+      mktQtyLabel: "Available Qty",
+      mktPriceLabel: "Price / Rate",
+      mktLocationLabel: "Village & District",
+      mktExchangeLabel: "Exchange Needed",
+      mktBarterRateFallback: "Barter Exchange",
+      mktDescFallback: "Fresh rural produce from our community network.",
+      mktContactShop: "Inquire via Gramathu Kalam",
+      mktDirectCall: "Call",
+      mktCountPrefix: "Showing listings:",
       heritageEyebrow: "Land & Culture",
       heritageTitle: "Rooted in the Five Tamil Thinai",
       heritageDesc:
@@ -517,14 +591,22 @@
   const barterStatus = document.getElementById("barter-status");
   const barterPreview = document.getElementById("barter-preview");
   const copyBarterBtn = document.getElementById("copy-barter-btn");
-  const barterBoardGrid = document.getElementById("barter-board-grid");
-  const barterBoardEmpty = document.getElementById("barter-board-empty");
-  const refreshBarterBtn = document.getElementById("refresh-barter-btn");
+  const marketplaceGrid = document.getElementById("marketplace-grid");
+  const marketplaceLoading = document.getElementById("marketplace-loading");
+  const marketplaceError = document.getElementById("marketplace-error");
+  const marketplaceEmpty = document.getElementById("marketplace-empty");
+  const marketplaceEmptyText = document.getElementById("marketplace-empty-text");
+  const marketplaceClearEmptyBtn = document.getElementById("marketplace-clear-empty-btn");
+  const marketplaceCount = document.getElementById("marketplace-count");
+  const marketplaceSearch = document.getElementById("marketplace-search");
+  const marketplaceCategory = document.getElementById("marketplace-category");
+  const marketplaceDistrict = document.getElementById("marketplace-district");
+  const marketplaceResetBtn = document.getElementById("marketplace-reset-btn");
+  const marketplaceRefreshBtn = document.getElementById("marketplace-refresh-btn");
+  const marketplaceRetryBtn = document.getElementById("marketplace-retry-btn");
 
-  const hasApiBackend =
-    !["localhost", "127.0.0.1"].includes(window.location.hostname) ||
-    window.location.port === "8888";
-  const localListingsCache = [];
+  let allListings = [];
+  let marketplaceState = "loading";
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -551,6 +633,9 @@
     });
 
     renderThinai(currentThinai);
+    if (marketplaceState !== "loading" && marketplaceState !== "error") {
+      applyMarketplaceFilters();
+    }
   }
 
   function renderThinai(key) {
@@ -722,17 +807,15 @@
       }
 
       let savedToDb = false;
-      if (hasApiBackend) {
-        try {
-          const res = await fetch("/api/inquiries", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, phone, serviceType, message })
-          });
-          savedToDb = res.ok;
-        } catch {
-          // Continue with WhatsApp fallback if API is unreachable
-        }
+      try {
+        const res = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, phone, serviceType, message })
+        });
+        savedToDb = res.ok;
+      } catch {
+        // Continue with WhatsApp fallback if API is unreachable
       }
 
       formStatus.className = "form-status success";
@@ -755,78 +838,239 @@
     });
   }
 
-  // Pandamaatru Vanigam: Join Account registration form & Netlify Database board
-  function renderBarterBoard(listings) {
-    if (!barterBoardGrid || !barterBoardEmpty) return;
-    barterBoardGrid.replaceChildren();
+  // Public Barter Marketplace ("பொருட்கள் சந்தை") & Registration Workflow
+  function setMarketplaceViewState(state, hasActiveFilters = false) {
+    marketplaceState = state;
+    if (marketplaceLoading) marketplaceLoading.hidden = state !== "loading";
+    if (marketplaceError) marketplaceError.hidden = state !== "error";
+    if (marketplaceEmpty) marketplaceEmpty.hidden = state !== "empty";
+    if (marketplaceGrid) marketplaceGrid.hidden = state !== "ready";
 
-    if (!listings || listings.length === 0) {
-      barterBoardEmpty.hidden = false;
-      barterBoardEmpty.textContent = hasApiBackend
-        ? i18n[currentLang].bBoardNoRows
-        : i18n[currentLang].bBoardEmpty;
-      return;
-    }
-
-    barterBoardEmpty.hidden = true;
-    listings.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "barter-listing-card";
-
-      const top = document.createElement("div");
-      top.className = "barter-listing-top";
-
-      const title = document.createElement("strong");
-      title.textContent = item.product_name;
-
-      const badge = document.createElement("span");
-      badge.className = "barter-listing-badge";
-      badge.textContent = item.trade_mode;
-
-      top.append(title, badge);
-
-      const meta = document.createElement("div");
-      meta.className = "barter-listing-meta";
-      const ratePart = item.rate ? ` • ₹${item.rate}/${item.unit}` : "";
-      meta.textContent = `${item.quantity} ${item.unit} (${item.quality})${ratePart}`;
-
-      const member = document.createElement("div");
-      member.className = "barter-listing-meta";
-      member.textContent = `${item.member_name} • ${item.member_location}`;
-
-      card.append(top, meta, member);
-
-      if (item.exchange_item) {
-        const exchange = document.createElement("div");
-        exchange.className = "barter-listing-exchange";
-        exchange.textContent = `⇄ ${item.exchange_item}`;
-        card.appendChild(exchange);
+    if (state === "empty" && marketplaceEmptyText) {
+      marketplaceEmptyText.textContent = hasActiveFilters
+        ? i18n[currentLang].mktNoMatchesText
+        : i18n[currentLang].mktEmptyText;
+      if (marketplaceClearEmptyBtn) {
+        marketplaceClearEmptyBtn.hidden = !hasActiveFilters;
       }
-
-      barterBoardGrid.appendChild(card);
-    });
+    }
   }
 
-  async function loadBarterBoard() {
-    if (!hasApiBackend) {
-      renderBarterBoard(localListingsCache);
+  function populateDistrictOptions(listings) {
+    if (!marketplaceDistrict) return;
+    const prevValue = marketplaceDistrict.value || "all";
+    const districts = new Set();
+
+    listings.forEach((item) => {
+      const dist = String(item.district || "").trim();
+      if (dist) districts.add(dist);
+    });
+
+    marketplaceDistrict.replaceChildren();
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.dataset.i18n = "mktAllDists";
+    allOpt.textContent = i18n[currentLang].mktAllDists;
+    marketplaceDistrict.appendChild(allOpt);
+
+    Array.from(districts)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((dist) => {
+        const opt = document.createElement("option");
+        opt.value = dist;
+        opt.textContent = dist;
+        marketplaceDistrict.appendChild(opt);
+      });
+
+    marketplaceDistrict.value = districts.has(prevValue) ? prevValue : "all";
+  }
+
+  function createSpecRow(label, value) {
+    const row = document.createElement("div");
+    row.className = "market-spec-row";
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    row.append(dt, dd);
+    return row;
+  }
+
+  function renderMarketplaceCards(listings, hasActiveFilters) {
+    if (!marketplaceGrid) return;
+    marketplaceGrid.replaceChildren();
+
+    if (marketplaceCount) {
+      marketplaceCount.textContent = `${i18n[currentLang].mktCountPrefix} ${listings.length}`;
+    }
+
+    if (listings.length === 0) {
+      setMarketplaceViewState("empty", hasActiveFilters);
       return;
     }
-    try {
-      const res = await fetch("/api/barter-listings");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      renderBarterBoard(Array.isArray(data.listings) ? data.listings : []);
-    } catch {
-      renderBarterBoard(localListingsCache);
+
+    const dict = i18n[currentLang];
+    listings.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "market-card";
+
+      const badges = document.createElement("div");
+      badges.className = "market-card-badges";
+
+      const catBadge = document.createElement("span");
+      catBadge.className = "market-cat-badge";
+      catBadge.textContent = item.category || "தானியங்கள்";
+
+      const modeBadge = document.createElement("span");
+      modeBadge.className = "market-mode-badge";
+      modeBadge.textContent = item.trade_mode || "பண்டமாற்று";
+
+      badges.append(catBadge, modeBadge);
+
+      const title = document.createElement("h3");
+      title.className = "market-card-title";
+      title.textContent = item.product_name;
+
+      const desc = document.createElement("p");
+      desc.className = "market-card-desc";
+      desc.textContent = item.product_description || dict.mktDescFallback;
+
+      const specs = document.createElement("dl");
+      specs.className = "market-specs";
+
+      const qtyText = `${item.quantity} ${item.unit} (${item.quality})`;
+      const rateText =
+        item.rate !== null && item.rate !== undefined && item.rate !== ""
+          ? `₹${item.rate} / ${item.unit}`
+          : dict.mktBarterRateFallback;
+      const locationParts = [item.village, item.district].filter(Boolean);
+      const locationText =
+        locationParts.length > 0 ? locationParts.join(", ") : item.member_location;
+
+      specs.append(
+        createSpecRow(dict.mktQtyLabel, qtyText),
+        createSpecRow(dict.mktPriceLabel, rateText),
+        createSpecRow(dict.mktLocationLabel, locationText)
+      );
+
+      card.append(badges, title, desc, specs);
+
+      if (item.exchange_item) {
+        const exchangeBox = document.createElement("div");
+        exchangeBox.className = "market-exchange-box";
+        const exLabel = document.createElement("strong");
+        exLabel.textContent = `${dict.mktExchangeLabel}: `;
+        const exText = document.createTextNode(item.exchange_item);
+        exchangeBox.append(exLabel, exText);
+        card.appendChild(exchangeBox);
+      }
+
+      const foot = document.createElement("div");
+      foot.className = "market-card-foot";
+
+      const memberSpan = document.createElement("span");
+      memberSpan.className = "market-member";
+      memberSpan.textContent = item.member_name;
+
+      const contactLink = document.createElement("a");
+      contactLink.className = "btn btn-emerald market-contact-link";
+      if (item.public_phone) {
+        contactLink.href = `tel:${item.public_phone.replace(/\s+/g, "")}`;
+        contactLink.textContent = `${dict.mktDirectCall}: ${item.public_phone}`;
+      } else {
+        const waMsg = `வணக்கம் கிராமத்து களம்! பொருட்கள் சந்தையில் "${item.product_name}" (${locationText}) பற்றித் தெரிந்துகொள்ள விரும்புகிறேன்.`;
+        contactLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        contactLink.target = "_blank";
+        contactLink.rel = "noopener noreferrer";
+        contactLink.textContent = dict.mktContactShop;
+      }
+
+      foot.append(memberSpan, contactLink);
+      card.appendChild(foot);
+      marketplaceGrid.appendChild(card);
+    });
+
+    setMarketplaceViewState("ready", hasActiveFilters);
+  }
+
+  function applyMarketplaceFilters() {
+    const query = (marketplaceSearch?.value || "").trim().toLowerCase();
+    const category = marketplaceCategory?.value || "all";
+    const district = marketplaceDistrict?.value || "all";
+    const hasActiveFilters = Boolean(query) || category !== "all" || district !== "all";
+
+    if (marketplaceResetBtn) {
+      marketplaceResetBtn.hidden = !hasActiveFilters;
     }
+
+    const filtered = allListings.filter((item) => {
+      if (category !== "all" && item.category !== category) {
+        return false;
+      }
+      const itemDistrict = String(item.district || "").trim();
+      if (district !== "all" && itemDistrict.toLowerCase() !== district.toLowerCase()) {
+        return false;
+      }
+      if (query) {
+        const haystack = [
+          item.product_name,
+          item.product_description,
+          item.category,
+          item.village,
+          item.district,
+          item.member_location,
+          item.exchange_item
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(query);
+      }
+      return true;
+    });
+
+    renderMarketplaceCards(filtered, hasActiveFilters);
+  }
+
+  async function loadMarketplaceListings() {
+    setMarketplaceViewState("loading");
+    if (marketplaceCount) marketplaceCount.textContent = "";
+
+    try {
+      const res = await fetch("/api/barter-listings", {
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      allListings = Array.isArray(data.listings) ? data.listings : [];
+      populateDistrictOptions(allListings);
+      applyMarketplaceFilters();
+    } catch {
+      allListings = [];
+      setMarketplaceViewState("error");
+    }
+  }
+
+  function resetMarketplaceFilters() {
+    if (marketplaceSearch) marketplaceSearch.value = "";
+    if (marketplaceCategory) marketplaceCategory.value = "all";
+    if (marketplaceDistrict) marketplaceDistrict.value = "all";
+    applyMarketplaceFilters();
   }
 
   function getBarterPayload() {
     const memberName = document.getElementById("barter-name").value.trim();
     const memberPhone = document.getElementById("barter-phone").value.trim();
-    const memberLocation = document.getElementById("barter-location").value.trim();
+    const village = document.getElementById("barter-village").value.trim();
+    const district = document.getElementById("barter-district").value.trim();
+    const memberLocation = [village, district].filter(Boolean).join(", ");
+    const sharePhoneConsent = Boolean(document.getElementById("barter-phone-consent")?.checked);
     const productName = document.getElementById("barter-product").value.trim();
+    const categoryEl = document.getElementById("barter-category");
+    const category = categoryEl ? categoryEl.value : "தானியங்கள்";
+    const productDescription = document.getElementById("barter-description")?.value.trim() || "";
     const qualityEl = document.getElementById("barter-quality");
     const quality = qualityEl.options[qualityEl.selectedIndex].textContent;
     const qty = document.getElementById("barter-qty").value.trim();
@@ -835,16 +1079,20 @@
     const rate = document.getElementById("barter-rate").value.trim();
     const exchangeItem = document.getElementById("barter-exchange").value.trim();
     const tradeRadio = document.querySelector('input[name="tradeMode"]:checked');
-    const tradeMode = tradeRadio
+    const tradeMode = tradeRadio ? tradeRadio.value : "பண்டமாற்று";
+    const tradeModeLabel = tradeRadio
       ? tradeRadio.parentElement.querySelector("span").textContent
-      : "பண்டமாற்று";
+      : tradeMode;
 
+    const phoneDigits = memberPhone.replace(/\D/g, "");
     const valid =
       memberName.length > 0 &&
-      memberPhone.length >= 8 &&
-      memberLocation.length > 0 &&
+      phoneDigits.length >= 8 &&
+      phoneDigits.length <= 15 &&
+      village.length > 0 &&
+      district.length > 0 &&
       productName.length > 0 &&
-      qty.length > 0;
+      Number(qty) > 0;
 
     const summary = [
       "பண்டமாற்று வணிகம் — Join Account (உறுப்பினர் பதிவு)",
@@ -853,22 +1101,32 @@
       "1. உறுப்பினர் விவரம்:",
       `• பெயர்: ${memberName}`,
       `• தொடர்பு எண்: ${memberPhone}`,
-      `• ஊர் / மாவட்டம்: ${memberLocation}`,
+      `• ஊர்: ${village}`,
+      `• மாவட்டம்: ${district}`,
       "",
       "2. பொருள் விவரம்:",
       `• Product Name: ${productName}`,
+      `• வகை: ${category}`,
+      productDescription ? `• விளக்கம்: ${productDescription}` : "",
       `• Quality – தரம்: ${quality}`,
       `• Quantity – அளவு: ${qty} ${unit}`,
       `• Rate (₹): ${rate ? `₹${rate} / ${unit}` : "-"}`,
       `• மாற்றாகத் தேவைப்படும் பொருள்: ${exchangeItem || "-"}`,
-      `• வணிக முறை: ${tradeMode}`
-    ].join("\n");
+      `• வணிக முறை: ${tradeModeLabel}`
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const record = {
       memberName,
       memberPhone,
       memberLocation,
+      village,
+      district,
+      sharePhoneConsent,
       productName,
+      productDescription: productDescription || null,
+      category,
       quality,
       quantity: qty,
       unit,
@@ -889,8 +1147,26 @@
     });
   });
 
-  if (refreshBarterBtn) {
-    refreshBarterBtn.addEventListener("click", loadBarterBoard);
+  if (marketplaceSearch) {
+    marketplaceSearch.addEventListener("input", applyMarketplaceFilters);
+  }
+  if (marketplaceCategory) {
+    marketplaceCategory.addEventListener("change", applyMarketplaceFilters);
+  }
+  if (marketplaceDistrict) {
+    marketplaceDistrict.addEventListener("change", applyMarketplaceFilters);
+  }
+  if (marketplaceResetBtn) {
+    marketplaceResetBtn.addEventListener("click", resetMarketplaceFilters);
+  }
+  if (marketplaceClearEmptyBtn) {
+    marketplaceClearEmptyBtn.addEventListener("click", resetMarketplaceFilters);
+  }
+  if (marketplaceRefreshBtn) {
+    marketplaceRefreshBtn.addEventListener("click", loadMarketplaceListings);
+  }
+  if (marketplaceRetryBtn) {
+    marketplaceRetryBtn.addEventListener("click", loadMarketplaceListings);
   }
 
   if (copyBarterBtn && barterForm) {
@@ -931,35 +1207,18 @@
       barterPreview.hidden = false;
 
       let savedToDb = false;
-      if (hasApiBackend) {
-        try {
-          const res = await fetch("/api/barter-listings", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(record)
-          });
-          if (res.ok) {
-            savedToDb = true;
-            await loadBarterBoard();
-          }
-        } catch {
-          // Fallback to local preview list
-        }
-      }
-
-      if (!savedToDb) {
-        localListingsCache.unshift({
-          member_name: record.memberName,
-          member_location: record.memberLocation,
-          product_name: record.productName,
-          quality: record.quality,
-          quantity: record.quantity,
-          unit: record.unit,
-          rate: record.rate,
-          exchange_item: record.exchangeItem,
-          trade_mode: record.tradeMode
+      try {
+        const res = await fetch("/api/barter-listings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
         });
-        renderBarterBoard(localListingsCache);
+        if (res.ok) {
+          savedToDb = true;
+          await loadMarketplaceListings();
+        }
+      } catch {
+        // Continue with WhatsApp fallback if API is unreachable
       }
 
       barterStatus.className = "form-status success";
@@ -972,7 +1231,7 @@
     });
   }
 
-  loadBarterBoard();
+  loadMarketplaceListings();
 
   // Scroll reveal animation respecting prefers-reduced-motion
   const revealItems = document.querySelectorAll(".reveal");

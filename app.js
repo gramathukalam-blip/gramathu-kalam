@@ -126,9 +126,15 @@
       bCopyBtn: "பதிவு விவரங்களை நகலெடுக்கவும்",
       bSubmitWaBtn: "பதிவு செய்து வாட்ஸ்அப்பில் அனுப்புக",
       bErrRequired: "தயவுசெய்து * குறியிட்ட அனைத்து கட்டாய விவரங்களையும் பூர்த்தி செய்யவும்.",
-      bCopiedMsg: "பதிவு விவரங்கள் நகலெடுக்கப்பட்டன! கீழே சரிபார்த்துப் பகிரலாம்.",
+      bErrEmptyCopy: "நகலெடுக்க குறைந்தபட்சம் பெயர் அல்லது பொருள் விவரங்களை உள்ளிடவும்.",
+      bCopiedMsg: "விவரங்கள் வெற்றிகரமாக நகலெடுக்கப்பட்டன",
+      bCopyFailMsg: "தானாக நகலெடுக்க முடியவில்லை. கீழுள்ள பெட்டியிலிருந்து கைமுறையாக நகலெடுக்கவும்.",
       bWaSuccessMsg: "உறுப்பினர் பதிவு தயார்! வாட்ஸ்அப் சாளரம் திறக்கப்படுகிறது.",
-      bDbSavedMsg: "பொருட்கள் சந்தையில் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!",
+      bDbSavedMsg: "பொருட்கள் சந்தையில் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது! வாட்ஸ்அப் திறக்கப்படுகிறது.",
+      bDbFailWaOkMsg: "தரவுத்தளத்தில் சேமிக்க முடியவில்லை; ஆனால் வாட்ஸ்அப் செய்தி அனுப்பத் தயார்.",
+      bWaBlockedPrefix: "உலாவி பாப்-அப் தடுக்கப்பட்டது. வாட்ஸ்அப்பைத் திறக்க இங்கே தொடவும்:",
+      bWaOpenLink: "வாட்ஸ்அப்பில் அனுப்புக",
+      contactDbSavedMsg: "உங்கள் கோரிக்கை சேமிக்கப்பட்டது! வாட்ஸ்அப் சாளரம் திறக்கப்படுகிறது.",
       mktEyebrow: "பண்டமாற்று வணிகம் • பொதுச் சந்தை",
       mktTitle: "பொருட்கள் சந்தை",
       mktDesc:
@@ -350,9 +356,15 @@
       bCopyBtn: "Copy Registration Details",
       bSubmitWaBtn: "Save & Send via WhatsApp",
       bErrRequired: "Please fill in all required (*) member and product fields.",
-      bCopiedMsg: "Registration details copied! Preview shown below.",
+      bErrEmptyCopy: "Please enter at least your name or product details before copying.",
+      bCopiedMsg: "Registration details copied successfully!",
+      bCopyFailMsg: "Automatic copy failed. Please copy the details from the preview box below.",
       bWaSuccessMsg: "Registration summary ready! Opening WhatsApp.",
-      bDbSavedMsg: "Saved and published to Marketplace!",
+      bDbSavedMsg: "Saved to Marketplace! Opening WhatsApp.",
+      bDbFailWaOkMsg: "Could not save to database, but your WhatsApp message is ready.",
+      bWaBlockedPrefix: "Popup blocked by browser. Tap here to open WhatsApp:",
+      bWaOpenLink: "Open WhatsApp",
+      contactDbSavedMsg: "Inquiry saved! Opening WhatsApp chat.",
       mktEyebrow: "Pandamaatru Vanigam • Public Marketplace",
       mktTitle: "பொருட்கள் சந்தை (Products Marketplace)",
       mktDesc:
@@ -806,23 +818,6 @@
         return;
       }
 
-      let savedToDb = false;
-      try {
-        const res = await fetch("/api/inquiries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, serviceType, message })
-        });
-        savedToDb = res.ok;
-      } catch {
-        // Continue with WhatsApp fallback if API is unreachable
-      }
-
-      formStatus.className = "form-status success";
-      formStatus.textContent = savedToDb
-        ? i18n[currentLang].bDbSavedMsg
-        : i18n[currentLang].formSuccess;
-
       const fullMsg = [
         "வணக்கம் கிராமத்து களம் (Gramathu Kalam)!",
         `பெயர் / Name: ${name}`,
@@ -834,7 +829,24 @@
         .join("\n");
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMsg)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      const savePromise = fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, serviceType, message }),
+        keepalive: true
+      }).catch(() => null);
+
+      const waWin = window.open(waUrl, "_blank");
+      if (waWin) waWin.opener = null;
+
+      let savedToDb = false;
+      const res = await savePromise;
+      savedToDb = Boolean(res && res.ok);
+
+      formStatus.className = "form-status success";
+      formStatus.textContent = savedToDb
+        ? i18n[currentLang].contactDbSavedMsg
+        : i18n[currentLang].formSuccess;
     });
   }
 
@@ -1094,23 +1106,36 @@
       productName.length > 0 &&
       Number(qty) > 0;
 
+    const hasAnyValue = Boolean(
+      memberName ||
+      memberPhone ||
+      village ||
+      district ||
+      productName ||
+      productDescription ||
+      qty ||
+      rate ||
+      exchangeItem
+    );
+
     const summary = [
-      "பண்டமாற்று வணிகம் — Join Account (உறுப்பினர் பதிவு)",
-      "கிராமத்து களம் (Gramathu Kalam)",
+      "பண்டமாற்று வணிகம் — உறுப்பினர் பதிவு",
+      "கிராமத்து களம்",
       "",
       "1. உறுப்பினர் விவரம்:",
-      `• பெயர்: ${memberName}`,
-      `• தொடர்பு எண்: ${memberPhone}`,
-      `• ஊர்: ${village}`,
-      `• மாவட்டம்: ${district}`,
+      `• பெயர்: ${memberName || "-"}`,
+      `• தொடர்பு எண்: ${memberPhone || "-"}`,
+      `• ஊர்: ${village || "-"}`,
+      `• மாவட்டம்: ${district || "-"}`,
+      `• சந்தையில் எண் காட்ட சம்மதம்: ${sharePhoneConsent ? "ஆம்" : "இல்லை"}`,
       "",
       "2. பொருள் விவரம்:",
-      `• Product Name: ${productName}`,
+      `• பொருளின் பெயர்: ${productName || "-"}`,
       `• வகை: ${category}`,
       productDescription ? `• விளக்கம்: ${productDescription}` : "",
-      `• Quality – தரம்: ${quality}`,
-      `• Quantity – அளவு: ${qty} ${unit}`,
-      `• Rate (₹): ${rate ? `₹${rate} / ${unit}` : "-"}`,
+      `• தரம்: ${quality}`,
+      `• அளவு: ${qty ? `${qty} ${unit}` : "-"}`,
+      `• விலை: ${rate ? `₹${rate} / ${unit}` : "பண்டமாற்று பரிமாற்றம்"}`,
       `• மாற்றாகத் தேவைப்படும் பொருள்: ${exchangeItem || "-"}`,
       `• வணிக முறை: ${tradeModeLabel}`
     ]
@@ -1135,7 +1160,51 @@
       tradeMode
     };
 
-    return { valid, summary, record };
+    return { valid, hasAnyValue, summary, record };
+  }
+
+  async function copyTextWithFallback(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below for non-HTTPS or restricted clipboard contexts
+      }
+    }
+
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.top = "-9999px";
+    helper.style.left = "-9999px";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+
+    try {
+      helper.focus();
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(helper);
+    }
+  }
+
+  function renderWhatsAppFallback(statusEl, prefixText, waUrl, linkText) {
+    statusEl.replaceChildren();
+    statusEl.appendChild(document.createTextNode(`${prefixText} `));
+    const link = document.createElement("a");
+    link.href = waUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = linkText;
+    link.style.fontWeight = "700";
+    link.style.textDecoration = "underline";
+    statusEl.appendChild(link);
   }
 
   document.querySelectorAll("[data-focus-barter]").forEach((link) => {
@@ -1171,24 +1240,26 @@
 
   if (copyBarterBtn && barterForm) {
     copyBarterBtn.addEventListener("click", async () => {
-      const { valid, summary } = getBarterPayload();
-      if (!valid) {
+      const { hasAnyValue, summary } = getBarterPayload();
+      if (!hasAnyValue) {
         barterStatus.className = "form-status error";
-        barterStatus.textContent = i18n[currentLang].bErrRequired;
-        barterForm.reportValidity();
+        barterStatus.textContent = i18n[currentLang].bErrEmptyCopy;
+        const firstInput = document.getElementById("barter-name");
+        if (firstInput) firstInput.focus();
         return;
       }
 
       barterPreview.textContent = summary;
       barterPreview.hidden = false;
 
-      try {
-        await navigator.clipboard.writeText(summary);
-      } catch {
-        // Preview remains visible for manual copy if clipboard permission is unavailable
+      const copied = await copyTextWithFallback(summary);
+      if (copied) {
+        barterStatus.className = "form-status success";
+        barterStatus.textContent = i18n[currentLang].bCopiedMsg;
+      } else {
+        barterStatus.className = "form-status error";
+        barterStatus.textContent = i18n[currentLang].bCopyFailMsg;
       }
-      barterStatus.className = "form-status success";
-      barterStatus.textContent = i18n[currentLang].bCopiedMsg;
     });
   }
 
@@ -1206,28 +1277,56 @@
       barterPreview.textContent = summary;
       barterPreview.hidden = false;
 
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+      // Start DB save immediately without awaiting so window.open remains synchronous in the click/submit turn
+      const savePromise = fetch("/api/barter-listings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record),
+        keepalive: true
+      });
+
+      const waWin = window.open(waUrl, "_blank");
+      if (waWin) waWin.opener = null;
+
       let savedToDb = false;
+      let dbErrorMessage = "";
       try {
-        const res = await fetch("/api/barter-listings", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(record)
-        });
+        const res = await savePromise;
         if (res.ok) {
           savedToDb = true;
           await loadMarketplaceListings();
+        } else {
+          const errBody = await res.json().catch(() => null);
+          dbErrorMessage = errBody?.error || `HTTP ${res.status}`;
         }
-      } catch {
-        // Continue with WhatsApp fallback if API is unreachable
+      } catch (err) {
+        dbErrorMessage = err instanceof Error ? err.message : "Network error";
       }
 
-      barterStatus.className = "form-status success";
-      barterStatus.textContent = savedToDb
-        ? i18n[currentLang].bDbSavedMsg
-        : i18n[currentLang].bWaSuccessMsg;
+      if (!waWin) {
+        barterStatus.className = savedToDb ? "form-status success" : "form-status error";
+        const prefix = savedToDb
+          ? `${i18n[currentLang].bDbSavedMsg} ${i18n[currentLang].bWaBlockedPrefix}`
+          : i18n[currentLang].bWaBlockedPrefix;
+        renderWhatsAppFallback(
+          barterStatus,
+          prefix,
+          waUrl,
+          i18n[currentLang].bWaOpenLink
+        );
+        return;
+      }
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (savedToDb) {
+        barterStatus.className = "form-status success";
+        barterStatus.textContent = i18n[currentLang].bDbSavedMsg;
+      } else {
+        barterStatus.className = "form-status error";
+        barterStatus.textContent = dbErrorMessage
+          ? `${i18n[currentLang].bDbFailWaOkMsg} (${dbErrorMessage})`
+          : i18n[currentLang].bDbFailWaOkMsg;
+      }
     });
   }
 
